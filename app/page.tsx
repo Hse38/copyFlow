@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Network, Menu, X, FileText, FolderOpen, Edit2, Eye, Trash2, Plus } from 'lucide-react'
+import { Network, Menu, X, FileText, FolderOpen, Edit2, Eye, Trash2, Plus, Download } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import ConfirmationModal from '@/components/ConfirmationModal'
 import { showToast } from '@/components/Toast'
@@ -283,8 +283,8 @@ export default function Home() {
                 </button>
               </div>
 
-              {/* Varsayılanı indir - canlıdaki konumları org.json varsayılanı yapmak için */}
-              <div className="px-4 py-2">
+              {/* Varsayılanı indir - bu konumları koda varsayılan yapmak için (Ana Şema'nın hemen altında) */}
+              <div className="px-4 pt-1 pb-3">
                 <button
                   onClick={() => {
                     const payload = { orgData: data, positions }
@@ -297,11 +297,11 @@ export default function Home() {
                     URL.revokeObjectURL(url)
                     showToast('default-layout.json indirildi. FLOW/data/ içine koyup scripti çalıştırın.', 'success', 6000)
                   }}
-                  className="w-full flex items-center gap-3 px-4 py-3 bg-amber-600 hover:bg-amber-700 rounded-xl transition-colors font-medium text-white"
+                  className="w-full flex items-center gap-3 px-4 py-3 bg-amber-500 hover:bg-amber-600 rounded-xl transition-colors font-medium text-white border border-amber-400/50"
                 >
-                  <FileText className="w-5 h-5" />
+                  <Download className="w-5 h-5 flex-shrink-0" />
                   <div className="text-left">
-                    <span className="font-semibold">Varsayılanı indir</span>
+                    <span className="font-semibold block">Varsayılanı indir</span>
                     <p className="text-xs opacity-90">Konumları koda varsayılan yap</p>
                   </div>
                 </button>
