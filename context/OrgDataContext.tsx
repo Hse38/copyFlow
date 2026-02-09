@@ -1260,7 +1260,7 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     // Timeout: Eğer 5 saniye içinde yüklenmezse loading'i kapat ve localStorage'dan yükle
     const loadingTimeout = setTimeout(() => {
-      console.warn('⚠️ Yükleme timeout - localStorage\'dan yükleniyor...')
+      console.warn('⚠️ Yükleme timeout...')
       const hostname = typeof window !== 'undefined' ? window.location.hostname : ''
       const isLocalhost = hostname === 'localhost' || hostname === '127.0.0.1'
       
@@ -1277,15 +1277,17 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
             setData(cleanDuplicateIds(initialData))
             console.log('✅ Initial data yüklendi (timeout)')
           }
-          
           const savedPositions = localStorage.getItem(`orgPositions_${projectId}`)
-          if (savedPositions) {
-            setPositions(JSON.parse(savedPositions))
-          }
+          if (savedPositions) setPositions(JSON.parse(savedPositions))
         } catch (error) {
           console.error('localStorage yükleme hatası (timeout):', error)
           setData(cleanDuplicateIds(initialData))
         }
+      } else {
+        // Production: Firebase cevap vermediyse varsayılan şemayı göster (boş ekran kalmasın)
+        setData(cleanDuplicateIds(initialData))
+        setPositionsSnapshotReceived(true)
+        console.log('✅ Timeout - varsayılan şema gösteriliyor (Firebase yavaş/bağlantı yok)')
       }
       
       setIsLoading(false)
@@ -1558,15 +1560,10 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
           }
         }
       } else {
-        // Firebase'de veri yoksa - boş veri göster (üzerine yazma!)
-        console.log('⚠️⚠️⚠️ [PRODUCTION] Firebase\'de veri yok! ⚠️⚠️⚠️')
-        console.log('  - Project ID:', activeProjectId)
-        console.log('  - Path:', `orgData/${activeProjectId}`)
-        console.log('  - Boş veri gösteriliyor.')
-        console.log('  - ÇÖZÜM: Lokalde "Firebase\'e Yükle" butonuna basın!')
-        // Sadece boş veri göster, Firebase'e yazma (kullanıcının verileri üzerine yazılmasın)
-        const emptyData: OrgData = { management: [], executives: [], mainCoordinators: [], coordinators: [] }
-        setData(cleanDuplicateIds(emptyData))
+        // Firebase'de veri yoksa varsayılan şemayı göster (node'lar kaybolmasın)
+        console.log('⚠️ [PRODUCTION] Firebase\'de veri yok - varsayılan şema gösteriliyor.')
+        console.log('  - Kaydet ile Firebase\'e yazabilirsiniz.')
+        setData(cleanDuplicateIds(initialData))
       }
       clearTimeout(loadingTimeout)
       setIsLoading(false)
