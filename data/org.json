@@ -6,8 +6,8 @@
       "id": "yonetime-bagli-birimler",
       "parent": "t3-vakfi-koordinatorlukleri",
       "position": {
-        "x": 280,
-        "y": 850
+        "x": -3880,
+        "y": 3560
       },
       "responsibilities": [
         "Yönetime bağlı birimlerin koordinasyonu"
@@ -204,8 +204,8 @@
       "id": "bursiyer",
       "parent": "t3-vakfi-koordinatorlukleri",
       "position": {
-        "x": 410,
-        "y": 850
+        "x": -2620,
+        "y": 3560
       },
       "responsibilities": [
         "Burs programı stratejisi ve yönetimi",
@@ -265,8 +265,8 @@
       "id": "mimari-tasarim",
       "parent": "t3-vakfi-koordinatorlukleri",
       "position": {
-        "x": 540,
-        "y": 850
+        "x": -1880,
+        "y": 3560
       },
       "responsibilities": [
         "Mimari strateji ve konsept yönetimi",
@@ -316,8 +316,8 @@
       "id": "insan-kaynaklari",
       "parent": "t3-vakfi-koordinatorlukleri",
       "position": {
-        "x": 670,
-        "y": 850
+        "x": -1120,
+        "y": 3560
       },
       "responsibilities": [
         "İK strateji ve politika yönetimi",
@@ -377,8 +377,8 @@
       "id": "t3-girisim-merkezi",
       "parent": "t3-vakfi-koordinatorlukleri",
       "position": {
-        "x": 800,
-        "y": 850
+        "x": -380,
+        "y": 3560
       },
       "responsibilities": [
         "Girişim programları strateji ve yönetimi",
@@ -538,8 +538,8 @@
       "id": "egitim-arge",
       "parent": "t3-vakfi-koordinatorlukleri",
       "position": {
-        "x": 930,
-        "y": 850
+        "x": 380,
+        "y": 3560
       },
       "responsibilities": [
         "Eğitim stratejisi ve program yönetimi",
@@ -725,8 +725,8 @@
       "id": "bilisim-teknolojileri",
       "parent": "t3-vakfi-koordinatorlukleri",
       "position": {
-        "x": 1060,
-        "y": 850
+        "x": 1040,
+        "y": 3560
       },
       "responsibilities": [
         "IT altyapı yönetimi",
@@ -834,8 +834,8 @@
       "id": "teknofest-yarismalar",
       "parent": "t3-vakfi-koordinatorlukleri",
       "position": {
-        "x": 8000,
-        "y": 810
+        "x": -3240,
+        "y": 3560
       },
       "responsibilities": [
         "Yarışma stratejisi ve süreç yönetimi",
@@ -989,8 +989,8 @@
       "id": "deneyap-koordinatorlugu",
       "parent": "t3-vakfi-koordinatorlukleri",
       "position": {
-        "x": 1320,
-        "y": 850
+        "x": 1720,
+        "y": 3560
       },
       "responsibilities": [
         "DENEYAP Türkiye programının genel yönetimi",
@@ -1175,8 +1175,8 @@
       "id": "deneyap-kart",
       "parent": "t3-vakfi-koordinatorlukleri",
       "position": {
-        "x": 1450,
-        "y": 850
+        "x": 2380,
+        "y": 3560
       },
       "responsibilities": [
         "Proje genel koordinasyonu",
@@ -1259,8 +1259,8 @@
       "id": "teknofest-ulasim",
       "parent": "teknofest-koordinatorlukleri",
       "position": {
-        "x": 1000,
-        "y": 850
+        "x": 4740,
+        "y": 3520
       },
       "responsibilities": [
         "Ulaşım planlaması",
@@ -1285,8 +1285,8 @@
       "id": "teknofest-satis-pazarlama",
       "parent": "teknofest-koordinatorlukleri",
       "position": {
-        "x": 1070,
-        "y": 850
+        "x": 5500,
+        "y": 3520
       },
       "responsibilities": [
         "Ticari süreç ve satış stratejisi yönetimi",
@@ -1336,8 +1336,8 @@
       "id": "teknofest-fuar",
       "parent": "teknofest-koordinatorlukleri",
       "position": {
-        "x": 1140,
-        "y": 850
+        "x": 6240,
+        "y": 3520
       },
       "responsibilities": [
         "Fuar ve festival alan planlaması",
@@ -1397,8 +1397,8 @@
       "id": "teknofest-operasyon",
       "parent": "teknofest-koordinatorlukleri",
       "position": {
-        "x": 1280,
-        "y": 850
+        "x": 6920,
+        "y": 3520
       },
       "responsibilities": [
         "Operasyon stratejisi ve alan planlaması",
@@ -1458,8 +1458,8 @@
       "id": "idari-isler",
       "parent": "t3-teknofest-koordinatorlukleri",
       "position": {
-        "x": 720,
-        "y": 850
+        "x": 3080,
+        "y": 3560
       },
       "responsibilities": [
         "İdari operasyon stratejisi ve yönetimi",
@@ -1800,8 +1800,8 @@
       "id": "kurumsal-iletisim",
       "parent": "t3-teknofest-koordinatorlukleri",
       "position": {
-        "x": 880,
-        "y": 850
+        "x": 3820,
+        "y": 3560
       },
       "responsibilities": [
         "İletişim stratejisi yönetimi",
@@ -1986,8 +1986,8 @@
         "SEO ve yayın standartlarının uygulanması"
       ],
       "position": {
-        "x": 350,
-        "y": 850
+        "x": -4860,
+        "y": 3480
       },
       "parent": "kure",
       "hasDetailPage": true,
@@ -2063,8 +2063,8 @@
       "name": "KÜRE",
       "parent": "selcuk-bayraktar",
       "position": {
-        "x": 450,
-        "y": 280
+        "x": -4860,
+        "y": 3480
       },
       "title": "KOORDINATÖRLÜK",
       "type": "special"
@@ -2074,8 +2074,8 @@
       "name": "TOPLUMSAL ÇALIŞMALAR KOORDİNATÖRLÜĞÜ",
       "parent": "selcuk-bayraktar",
       "position": {
-        "x": 200,
-        "y": 280
+        "x": -5620,
+        "y": 3480
       },
       "title": "KOORDINATÖRLÜK",
       "type": "special"
@@ -2085,8 +2085,8 @@
       "name": "YÖNETİM KURULU BAŞKANI",
       "parent": "selcuk-bayraktar",
       "position": {
-        "x": 800,
-        "y": 280
+        "x": -1920,
+        "y": 1440
       },
       "title": "GENEL MÜDÜR YARDIMCISI",
       "type": "executive"
@@ -2096,8 +2096,8 @@
       "name": "TEKNOFEST GENEL SEKRETERİ",
       "parent": "selcuk-bayraktar",
       "position": {
-        "x": 1150,
-        "y": 280
+        "x": 6000,
+        "y": 1440
       },
       "title": "GENEL MÜDÜR YARDIMCISI",
       "type": "executive"
@@ -2109,8 +2109,8 @@
       "id": "t3-vakfi-koordinatorlukleri",
       "parent": "elvan-kuzucu",
       "position": {
-        "x": 500,
-        "y": 500
+        "x": -1900,
+        "y": 2220
       },
       "title": "T3 VAKFI KOORDINATÖRLÜKLERI",
       "type": "main-coordinator"
@@ -2120,8 +2120,8 @@
       "id": "teknofest-koordinatorlukleri",
       "parent": "muhammet-saymaz",
       "position": {
-        "x": 1100,
-        "y": 500
+        "x": 5900,
+        "y": 2220
       },
       "title": "TEKNOFEST KOORDINATÖRLÜKLERI",
       "type": "main-coordinator"
@@ -2130,8 +2130,8 @@
       "description": "Her iki yapıya da hizmet veren koordinatörlükler",
       "id": "t3-teknofest-koordinatorlukleri",
       "position": {
-        "x": 800,
-        "y": 500
+        "x": 3460,
+        "y": 2220
       },
       "title": "T3 VAKFI / TEKNOFEST KOORDINATÖRLÜKLERI",
       "type": "main-coordinator"
@@ -2142,8 +2142,8 @@
       "id": "selcuk-bayraktar",
       "name": "Selçuk Bayraktar",
       "position": {
-        "x": 800,
-        "y": 60
+        "x": -500,
+        "y": 240
       },
       "title": "MÜTEVELLİ HEYETİ BAŞKANI",
       "type": "chairman"
