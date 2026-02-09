@@ -1189,6 +1189,17 @@ function sanitizePositions(val: Record<string, { x: number; y: number }> | null)
   return out
 }
 
+/** Firebase pozisyonlarına org.json'daki alt birim (detail-*) pozisyonlarını ekle/override et - alt nodelar hep dosyadaki gibi gelsin */
+function mergeDetailPositionsFromFile(
+  fromFirebase: Record<string, { x: number; y: number }>
+): Record<string, { x: number; y: number }> {
+  const out = { ...fromFirebase }
+  for (const key of Object.keys(initialPositionsFromFile)) {
+    if (key.startsWith('detail-')) out[key] = initialPositionsFromFile[key]
+  }
+  return out
+}
+
 // Production'da ilk state boş: Firebase cevabı gelene kadar org.json gösterilmez (gizli sekme / farklı cihaz doğru veriyi görsün)
 const emptyOrgData: OrgData = { management: [], executives: [], mainCoordinators: [], coordinators: [] }
 
@@ -1327,8 +1338,9 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
           const posVal = posSnap.val()
           if (posVal && Object.keys(posVal).length > 0) {
             const sanitized = sanitizePositions(posVal)
-            setPositions(Object.keys(sanitized).length > 0 ? sanitized : posVal)
-            console.log('📥 [PRODUCTION] Pozisyonlar (timeout path) yüklendi:', Object.keys(posVal).length)
+            const merged = mergeDetailPositionsFromFile(Object.keys(sanitized).length > 0 ? sanitized : posVal)
+            setPositions(merged)
+            console.log('📥 [PRODUCTION] Pozisyonlar (timeout path) yüklendi:', Object.keys(merged).length)
           } else if (Object.keys(initialPositionsFromFile).length > 0) {
             setPositions(sanitizePositions(initialPositionsFromFile))
             console.log('📥 [PRODUCTION] Pozisyonlar org.json\'dan (alt birimler dahil):', Object.keys(initialPositionsFromFile).length)
@@ -1615,8 +1627,9 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
           const posVal = posSnap.val()
           if (posVal && Object.keys(posVal).length > 0) {
             const sanitized = sanitizePositions(posVal)
-            setPositions(Object.keys(sanitized).length > 0 ? sanitized : posVal)
-            console.log('📥 [PRODUCTION] Pozisyonlar (veri yok path) yüklendi:', Object.keys(posVal).length)
+            const merged = mergeDetailPositionsFromFile(Object.keys(sanitized).length > 0 ? sanitized : posVal)
+            setPositions(merged)
+            console.log('📥 [PRODUCTION] Pozisyonlar (veri yok path) yüklendi:', Object.keys(merged).length)
           } else if (Object.keys(initialPositionsFromFile).length > 0) {
             setPositions(sanitizePositions(initialPositionsFromFile))
             console.log('📥 [PRODUCTION] Pozisyonlar org.json\'dan (veri yok path):', Object.keys(initialPositionsFromFile).length)
@@ -1658,8 +1671,9 @@ get(ref(database, `positions/${activeProjectId}`)).then((posSnap) => {
           const posVal = posSnap.val()
           if (posVal && Object.keys(posVal).length > 0) {
             const sanitized = sanitizePositions(posVal)
-            setPositions(Object.keys(sanitized).length > 0 ? sanitized : posVal)
-            console.log('📥 [PRODUCTION] Pozisyonlar (hata path) yüklendi:', Object.keys(posVal).length)
+            const merged = mergeDetailPositionsFromFile(Object.keys(sanitized).length > 0 ? sanitized : posVal)
+            setPositions(merged)
+            console.log('📥 [PRODUCTION] Pozisyonlar (hata path) yüklendi:', Object.keys(merged).length)
           } else if (Object.keys(initialPositionsFromFile).length > 0) {
             setPositions(sanitizePositions(initialPositionsFromFile))
             console.log('📥 [PRODUCTION] Pozisyonlar org.json\'dan (hata path):', Object.keys(initialPositionsFromFile).length)
@@ -1680,10 +1694,11 @@ get(ref(database, `positions/${activeProjectId}`)).then((posSnap) => {
         setPositionsSnapshotReceived(true)
         const valToUse = sanitizePositions(val)
         const finalVal = Object.keys(valToUse).length > 0 ? valToUse : val
-        console.log('📥 [PRODUCTION] Pozisyonlar güncellendi (Firebase\'den):', Object.keys(finalVal).length, 'node')
+        const mergedVal = mergeDetailPositionsFromFile(finalVal)
+        console.log('📥 [PRODUCTION] Pozisyonlar güncellendi (Firebase + org.json alt birimler):', Object.keys(mergedVal).length, 'node')
         setPositions(prev => {
           const prevStr = JSON.stringify(prev)
-          const newStr = JSON.stringify(finalVal)
+          const newStr = JSON.stringify(mergedVal)
           if (prevStr === newStr) {
             console.log('  ℹ️ Pozisyonlar değişmedi, state güncellenmedi')
             return prev
@@ -1694,8 +1709,8 @@ get(ref(database, `positions/${activeProjectId}`)).then((posSnap) => {
           setData(currentData => {
             let hasChanges = false
             const updatedExecutives = currentData.executives.map(exec => {
-              if (finalVal[exec.id]) {
-                const newPosition = finalVal[exec.id]
+              if (mergedVal[exec.id]) {
+                const newPosition = mergedVal[exec.id]
                 // Sadece pozisyon gerçekten değiştiyse güncelle
                 if (exec.position.x !== newPosition.x || exec.position.y !== newPosition.y) {
                   hasChanges = true
@@ -1708,8 +1723,8 @@ get(ref(database, `positions/${activeProjectId}`)).then((posSnap) => {
             
             // Management array'indeki position değerlerini de güncelle
             const updatedManagement = currentData.management.map(mgmt => {
-              if (finalVal[mgmt.id]) {
-                const newPosition = finalVal[mgmt.id]
+              if (mergedVal[mgmt.id]) {
+                const newPosition = mergedVal[mgmt.id]
                 if (mgmt.position.x !== newPosition.x || mgmt.position.y !== newPosition.y) {
                   hasChanges = true
                   console.log(`  📍 Management pozisyonu güncellendi: ${mgmt.id} -> (${newPosition.x}, ${newPosition.y})`)
@@ -1721,8 +1736,8 @@ get(ref(database, `positions/${activeProjectId}`)).then((posSnap) => {
             
             // MainCoordinators array'indeki position değerlerini de güncelle
             const updatedMainCoordinators = currentData.mainCoordinators.map(mc => {
-              if (finalVal[mc.id]) {
-                const newPosition = finalVal[mc.id]
+              if (mergedVal[mc.id]) {
+                const newPosition = mergedVal[mc.id]
                 if (mc.position.x !== newPosition.x || mc.position.y !== newPosition.y) {
                   hasChanges = true
                   console.log(`  📍 MainCoordinator pozisyonu güncellendi: ${mc.id} -> (${newPosition.x}, ${newPosition.y})`)
@@ -1734,8 +1749,8 @@ get(ref(database, `positions/${activeProjectId}`)).then((posSnap) => {
             
             // Coordinators array'indeki position değerlerini de güncelle
             const updatedCoordinators = currentData.coordinators.map(coord => {
-              if (finalVal[coord.id]) {
-                const newPosition = finalVal[coord.id]
+              if (mergedVal[coord.id]) {
+                const newPosition = mergedVal[coord.id]
                 if (coord.position.x !== newPosition.x || coord.position.y !== newPosition.y) {
                   hasChanges = true
                   console.log(`  📍 Coordinator pozisyonu güncellendi: ${coord.id} -> (${newPosition.x}, ${newPosition.y})`)
@@ -1762,7 +1777,7 @@ get(ref(database, `positions/${activeProjectId}`)).then((posSnap) => {
             return currentData
           })
           
-          return finalVal
+          return mergedVal
         })
       } else {
         setPositionsSnapshotReceived(true)
@@ -2432,10 +2447,11 @@ get(ref(database, `positions/${activeProjectId}`)).then((posSnap) => {
       if (positionsSnapshot.exists()) {
         const firebasePositions = positionsSnapshot.val()
         if (firebasePositions && Object.keys(firebasePositions).length > 0) {
-          console.log('✅ Firebase\'den positions yüklendi')
-          setPositions(firebasePositions)
+          const merged = mergeDetailPositionsFromFile(firebasePositions)
+          console.log('✅ Firebase\'den positions yüklendi (+ org.json alt birimler)')
+          setPositions(merged)
           try {
-            localStorage.setItem(`orgPositions_${projectId}`, JSON.stringify(firebasePositions))
+            localStorage.setItem(`orgPositions_${projectId}`, JSON.stringify(merged))
           } catch (e) {
             console.warn('localStorage kaydetme hatası:', e)
           }
