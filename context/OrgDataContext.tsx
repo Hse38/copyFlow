@@ -1603,9 +1603,9 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
     const posRef = ref(database, `positions/${activeProjectId}`)
     console.log('🔍 [PRODUCTION] Pozisyonlar dinleniyor (gerçek zamanlı):', `positions/${activeProjectId}`)
     const unsubPos = onValue(posRef, (snapshot) => {
-      setPositionsSnapshotReceived(true)
       const val = snapshot.val()
-      if (val) {
+      if (val && Object.keys(val).length > 0) {
+        setPositionsSnapshotReceived(true)
         console.log('📥 [PRODUCTION] Pozisyonlar güncellendi (Firebase\'den):', Object.keys(val).length, 'node')
         // State'i güncelle - sadece gerçekten değişiklik varsa
         setPositions(prev => {
@@ -1692,7 +1692,6 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
           return val
         })
       } else {
-        setPositionsSnapshotReceived(true)
         setPositions(prev => {
           if (Object.keys(prev).length === 0) {
             return prev
@@ -1700,6 +1699,7 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
           console.log('📥 [PRODUCTION] Pozisyonlar temizlendi (Firebase\'den)')
           return {}
         })
+        setTimeout(() => setPositionsSnapshotReceived(true), 1200)
       }
     })
 
