@@ -1,5 +1,25 @@
 # Firebase Senkronizasyon Scriptleri
 
+## 🎯 VARSAYILANI CANLIDAKİ KONUMLARA GÖRE AYARLA (Her PC aynı görsün)
+
+Canlıda bir kez düzenleyip kaydettiğin konumları **varsayılan** yap (org.json = kodda default):
+
+1. **Canlıda** (ekincilabs.xyz) şemayı istediğin gibi düzenle, **Kaydet**'e bas.
+2. Proje klasöründe:
+   ```bash
+   node scripts/set-default-from-live.js
+   ```
+3. `data/org.json` güncellenir (veri + tüm pozisyonlar Firebase'deki gibi).
+4. Commit & push:
+   ```bash
+   git add data/org.json
+   git commit -m "Default layout canlidaki konumlar"
+   git push
+   ```
+Bundan sonra varsayılan hep bu konumlar olur; localStorage temiz veya başka PC olsa da aynı düzen görünür.
+
+---
+
 ## ⚠️ ÖNEMLİ: Veri Kaybını Önlemek İçin
 
 Canlıda (Firebase'de) yaptığınız değişikliklerin kaybolmaması için aşağıdaki adımları takip edin:
