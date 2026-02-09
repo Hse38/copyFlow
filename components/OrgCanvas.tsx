@@ -120,6 +120,7 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
     isLocked: firebaseLocked,
     setLocked: setFirebaseLocked,
     positions: firebasePositions,
+    positionsSnapshotReceived,
     updatePositions: updateFirebasePositions,
     customConnections: firebaseConnections,
     addConnection: addFirebaseConnection,
@@ -293,21 +294,20 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
   // Yerel pozisyon cache (hemen ekrana yansıtmak için)
   const [localPositions, setLocalPositions] = useState<Record<string, { x: number; y: number }>>({})
 
-  // Firebase pozisyonlarının yüklenip yüklenmediğini takip et
-  // Bu sayede sayfa yenilendiğinde pozisyonlar gelmeden node render edilmez → kayma olmaz
-  const [positionsReady, setPositionsReady] = useState(false)
+  // Node'ları SADECE pozisyon snapshot'ı alındıktan sonra göster (kayma olmasın)
+  const positionsReady = !isLoading && positionsSnapshotReceived
+
+  // localStorage yedeği: sayfa açılır açılmaz kayıtlı pozisyonları oku (ilk karede doğru yerler)
   useEffect(() => {
-    // Pozisyonlar Firebase'den geldi
-    if (!isLoading && Object.keys(customPositions).length > 0) {
-      setPositionsReady(true)
-      return
-    }
-    // Firebase yüklendi ama hiç pozisyon yok (ilk kurulum) → 500ms sonra render et
-    if (!isLoading && !positionsReady) {
-      const timer = setTimeout(() => setPositionsReady(true), 500)
-      return () => clearTimeout(timer)
-    }
-  }, [isLoading, customPositions, positionsReady])
+    const projectId = currentProjectId || 'main'
+    try {
+      const raw = typeof window !== 'undefined' && localStorage.getItem(`orgPositions_${projectId}`)
+      if (raw) {
+        const parsed = JSON.parse(raw) as Record<string, { x: number; y: number }>
+        setLocalPositions(prev => ({ ...parsed, ...prev }))
+      }
+    } catch (_) { /* ignore */ }
+  }, [currentProjectId])
 
   // Boş alan context menu state - now includes position for adding nodes
   const [paneContextMenu, setPaneContextMenu] = useState<{ x: number; y: number; flowPosition?: { x: number; y: number } } | null>(null)

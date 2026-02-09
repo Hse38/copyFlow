@@ -203,6 +203,8 @@ interface OrgDataContextType {
   activeProjectId: string
   isLocked: boolean
   positions: Record<string, { x: number; y: number }>
+  /** Firebase'den pozisyon snapshot'ı alındı (veya localStorage yüklendi). Node'lar buna göre render edilir, kayma olmaz. */
+  positionsSnapshotReceived: boolean
   customConnections: Array<{ 
     source: string; 
     target: string; 
@@ -1162,6 +1164,7 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
   const [activeProjectId, setActiveProjectId] = useState<string>('main')
   const [isLocked, setIsLocked] = useState<boolean>(false)
   const [positions, setPositions] = useState<Record<string, { x: number; y: number }>>({})
+  const [positionsSnapshotReceived, setPositionsSnapshotReceived] = useState<boolean>(false)
   const [customConnections, setCustomConnections] = useState<Array<{ source: string; target: string; sourceHandle?: string; targetHandle?: string }>>([])
   const [isLoading, setIsLoading] = useState<boolean>(true)
 
@@ -1311,6 +1314,7 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
         } else {
           setPositions({})
         }
+        setPositionsSnapshotReceived(true)
 
         if (savedConnections) {
           setCustomConnections(JSON.parse(savedConnections))
@@ -1336,6 +1340,9 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
       setIsLoading(false)
       return
     }
+
+    // Proje değiştiğinde pozisyon snapshot'ı bekleyeceğiz (kayma olmasın)
+    setPositionsSnapshotReceived(false)
 
     // Org data dinle - Production'da Firebase'den otomatik yükle (cleanDuplicateIds fonksiyonu component seviyesinde tanımlı)
     const orgDataRef = ref(database, `orgData/${activeProjectId}`)
@@ -1581,6 +1588,7 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
     const posRef = ref(database, `positions/${activeProjectId}`)
     console.log('🔍 [PRODUCTION] Pozisyonlar dinleniyor (gerçek zamanlı):', `positions/${activeProjectId}`)
     const unsubPos = onValue(posRef, (snapshot) => {
+      setPositionsSnapshotReceived(true)
       const val = snapshot.val()
       if (val) {
         console.log('📥 [PRODUCTION] Pozisyonlar güncellendi (Firebase\'den):', Object.keys(val).length, 'node')
@@ -1669,6 +1677,7 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
           return val
         })
       } else {
+        setPositionsSnapshotReceived(true)
         setPositions(prev => {
           if (Object.keys(prev).length === 0) {
             return prev
@@ -2061,6 +2070,11 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
         return currentData
       })
       
+      // localStorage yedeği: yenilemede hemen okunabilsin (kayma olmasın)
+      try {
+        localStorage.setItem(`orgPositions_${activeProjectId}`, JSON.stringify(newPositions))
+      } catch (e) { /* ignore */ }
+
       // Firebase'e yaz - başarılı olmasını bekle
       set(ref(database, `positions/${activeProjectId}`), newPositions)
         .then(() => {
@@ -3638,6 +3652,7 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
       activeProjectId,
       isLocked,
       positions,
+      positionsSnapshotReceived,
       customConnections,
       isLoading,
       updateCoordinator,
