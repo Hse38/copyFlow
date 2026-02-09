@@ -29,8 +29,11 @@ export function getDefaultDetailPositionsForAllCoordinators(
       currentY += NODE_HEIGHT_DETAIL + VERTICAL_SPACING
     })
 
-    const isIdariIsler = coordId === 'idari-isler'
-    if (isIdariIsler && coord.subUnits && coord.subUnits.length > 0) {
+    const useHorizontalSubUnits =
+      (coordId === 'idari-isler' || coordId === 'yonetime-bagli-birimler') &&
+      coord.subUnits &&
+      coord.subUnits.length > 0
+    if (useHorizontalSubUnits) {
       const subUnitCount = coord.subUnits.length
       const subUnitNodeWidth = 500
       const horizontalSpacing = 100

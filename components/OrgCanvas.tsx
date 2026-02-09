@@ -814,12 +814,15 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
         currentY += deputyNodeHeight + verticalSpacing
       })
 
-      // Sub-unit nodes - SPECIAL LAYOUT FOR "İdari İşler Koordinatörlüğü"
-      // For "idari-isler": HORIZONTAL ROW layout (5 units side by side)
+      // Sub-unit nodes - Yatay sıra: İdari İşler + YÖNETİME BAĞLI BİRİMLER (ikinci resimdeki gibi ayrı kutular)
+      // For "idari-isler" and "yonetime-bagli-birimler": HORIZONTAL ROW (birimler yan yana)
       // For others: VERTICAL STACK layout (default)
-      const isIdariIsler = coordId === 'idari-isler'
-      
-      if (isIdariIsler && expandedCoordinatorData.subUnits && expandedCoordinatorData.subUnits.length > 0) {
+      const useHorizontalSubUnits =
+        (coordId === 'idari-isler' || coordId === 'yonetime-bagli-birimler') &&
+        expandedCoordinatorData.subUnits &&
+        expandedCoordinatorData.subUnits.length > 0
+
+      if (useHorizontalSubUnits) {
         // HORIZONTAL ROW LAYOUT for İdari İşler
         const subUnitCount = expandedCoordinatorData.subUnits.length
         const subUnitNodeWidth = 500 // Her birim node genişliği
@@ -907,7 +910,7 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
           setTimeout(() => {
             const allPositions = { ...customPositions, ...positionsToSave }
             updateFirebasePositions(allPositions)
-            console.log('💾 İdari İşler sub-unit pozisyonları Firebase\'e kaydedildi:', Object.keys(positionsToSave))
+            console.log('💾 Yatay birim pozisyonları Firebase\'e kaydedildi:', Object.keys(positionsToSave))
           }, 1000)
         }
         
