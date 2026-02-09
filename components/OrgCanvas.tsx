@@ -14,6 +14,7 @@ import ReactFlow, {
   NodeChange,
   EdgeChange,
   useReactFlow,
+  useStore,
 } from 'reactflow'
 import 'reactflow/dist/style.css'
 
@@ -126,10 +127,13 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
     addConnection: addFirebaseConnection,
     removeConnection: removeFirebaseConnection,
     pushConnectionsToFirebase,
+    savedViewport,
+    saveViewportToFirebase,
     updateConnection: updateFirebaseConnection,
     isLoading
   } = useOrgData()
   const reactFlowInstance = useReactFlow()
+  const transform = useStore((s) => s.transform)
 
   // Undo/Redo history
   const [history, setHistory] = useState<OrgData[]>([])
@@ -1666,6 +1670,19 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
     setFlowEdges(edges)
   }, [edges, setFlowEdges])
 
+  // Kaydedilmiş viewport (pan/zoom) geldiyse uygula - herkes aynı görüntüyü görsün
+  const savedViewportAppliedRef = useRef(false)
+  useEffect(() => {
+    if (!savedViewport || !reactFlowInstance) return
+    if (savedViewportAppliedRef.current) return
+    try {
+      if (typeof reactFlowInstance.setViewport === 'function') {
+        reactFlowInstance.setViewport(savedViewport)
+        savedViewportAppliedRef.current = true
+      }
+    } catch (_) {}
+  }, [savedViewport, reactFlowInstance])
+
   // Edge data değişikliklerini Firebase'e kaydet (PERSISTENT STATE)
   // flowEdges değiştiğinde edge data'sını kontrol et ve güncelle
   const prevEdgesRef = useRef<Edge[]>([])
@@ -1982,10 +1999,11 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
       const finalPositions = { ...customPositions, ...detailPreserved, ...allCurrentPositions }
       updateFirebasePositions(finalPositions)
       setLocalPositions(finalPositions)
+      saveViewportToFirebase({ x: transform[0], y: transform[1], zoom: transform[2] })
     }
     setFirebaseLocked(!isLocked)
     setPaneContextMenu(null)
-  }, [isLocked, setFirebaseLocked, flowNodes, customPositions, updateFirebasePositions, getDetailPositionsToPreserve])
+  }, [isLocked, setFirebaseLocked, flowNodes, customPositions, updateFirebasePositions, getDetailPositionsToPreserve, saveViewportToFirebase, transform])
 
   // Pozisyonları sıfırla - Firebase'den sil
   const resetPositions = useCallback(() => {
@@ -2943,6 +2961,7 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
                   addFirebaseConnection(conn)
                 })
                 pushConnectionsToFirebase(allConnections)
+                saveViewportToFirebase({ x: transform[0], y: transform[1], zoom: transform[2] })
                 saveData()
                 showToast('Yerler ve veriler kaydedildi. Herkes aynı veriyi görür (Firebase).', 'success')
               }}

@@ -279,6 +279,8 @@ interface OrgDataContextType {
   }) => void
   removeConnection: (source: string, target: string) => void
   pushConnectionsToFirebase: (connections: Array<{ source: string; target: string; sourceHandle?: string; targetHandle?: string; waypoints?: Array<{ x: number; y: number }>; data?: any }>) => void
+  savedViewport: { x: number; y: number; zoom: number } | null
+  saveViewportToFirebase: (viewport: { x: number; y: number; zoom: number }) => void
   updateConnection: (source: string, target: string, updates: {
     sourceHandle?: string;
     targetHandle?: string;
@@ -1166,6 +1168,7 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
   const [isLocked, setIsLocked] = useState<boolean>(false)
   const [positions, setPositions] = useState<Record<string, { x: number; y: number }>>({})
   const [positionsSnapshotReceived, setPositionsSnapshotReceived] = useState<boolean>(false)
+  const [savedViewport, setSavedViewport] = useState<{ x: number; y: number; zoom: number } | null>(null)
   const [customConnections, setCustomConnections] = useState<Array<{ source: string; target: string; sourceHandle?: string; targetHandle?: string }>>([])
   const [isLoading, setIsLoading] = useState<boolean>(true)
 
@@ -1231,10 +1234,20 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
       setIsLocked(snapshot.val() === true)
     })
 
+    // Viewport (pan/zoom) dinle - herkes aynı görüntüyü görsün
+    const viewportRef = ref(database, 'settings/viewport')
+    const unsubViewport = onValue(viewportRef, (snapshot) => {
+      const v = snapshot.val()
+      if (v && typeof v.x === 'number' && typeof v.y === 'number' && typeof v.zoom === 'number') {
+        setSavedViewport({ x: v.x, y: v.y, zoom: v.zoom })
+      }
+    })
+
     return () => {
       unsubProjects()
       unsubActive()
       unsubLocked()
+      unsubViewport()
     }
   }, [])
 
@@ -2197,6 +2210,11 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
       set(ref(database, `connections/${projectId}`), connections).catch((e) => console.warn('Firebase connections yazılamadı:', e))
     }
   }, [activeProjectId])
+
+  // Viewport (pan/zoom) Firebase'e yaz - herkes aynı görüntüyü görsün
+  const saveViewportToFirebase = useCallback((viewport: { x: number; y: number; zoom: number }) => {
+    set(ref(database, 'settings/viewport'), viewport).catch((e) => console.warn('Firebase viewport yazılamadı:', e))
+  }, [])
 
   // Kilit durumunu değiştir
   const setLocked = useCallback((locked: boolean) => {
@@ -3720,6 +3738,8 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
       addConnection,
       removeConnection,
       pushConnectionsToFirebase,
+      savedViewport,
+      saveViewportToFirebase,
       updateConnection,
     }}>
       {children}
