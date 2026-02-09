@@ -7,6 +7,7 @@ import { useState, useEffect } from 'react'
 import ConfirmationModal from '@/components/ConfirmationModal'
 import { showToast } from '@/components/Toast'
 import { useOrgData } from '@/context/OrgDataContext'
+import { getDefaultDetailPositionsForAllCoordinators } from '@/lib/defaultLayoutExport'
 
 // Dynamically import OrgCanvas to avoid SSR issues with React Flow
 const OrgCanvas = dynamic(() => import('@/components/OrgCanvas'), {
@@ -283,11 +284,13 @@ export default function Home() {
                 </button>
               </div>
 
-              {/* Varsayılanı indir - bu konumları koda varsayılan yapmak için (Ana Şema'nın hemen altında) */}
+              {/* Varsayılanı indir - tüm birimler (açık + kapalı) dahil komple konumlar */}
               <div className="px-4 pt-1 pb-3">
                 <button
                   onClick={() => {
-                    const payload = { orgData: data, positions }
+                    const defaultDetails = getDefaultDetailPositionsForAllCoordinators(data, positions)
+                    const fullPositions = { ...defaultDetails, ...positions }
+                    const payload = { orgData: data, positions: fullPositions }
                     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
                     const url = URL.createObjectURL(blob)
                     const a = document.createElement('a')
@@ -295,7 +298,7 @@ export default function Home() {
                     a.download = 'default-layout.json'
                     a.click()
                     URL.revokeObjectURL(url)
-                    showToast('default-layout.json indirildi. FLOW/data/ içine koyup scripti çalıştırın.', 'success', 6000)
+                    showToast('default-layout.json indirildi (tüm birimler dahil). FLOW/data/ içine koyup scripti çalıştırın.', 'success', 6000)
                   }}
                   className="w-full flex items-center gap-3 px-4 py-3 bg-amber-500 hover:bg-amber-600 rounded-xl transition-colors font-medium text-white border border-amber-400/50"
                 >

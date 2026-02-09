@@ -40,6 +40,7 @@ import SubUnitSelectionModal from './SubUnitSelectionModal'
 import AddPersonSelectionModal from './AddPersonSelectionModal'
 import { showToast } from './Toast'
 import { useOrgData, Person, OrgData } from '@/context/OrgDataContext'
+import { getDefaultDetailPositionsForAllCoordinators } from '@/lib/defaultLayoutExport'
 import { toPng, toSvg } from 'html-to-image'
 import { jsPDF } from 'jspdf'
 import { saveAs } from 'file-saver'
@@ -1965,6 +1966,7 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
     return out
   }, [customPositions, localPositions])
 
+
   // Kilitleme toggle - Kilitlenirken tüm pozisyonları anında Firebase'e kaydet (yenilemede kayma olmasın)
   const toggleLock = useCallback(() => {
     if (!isLocked) {
@@ -2953,7 +2955,7 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
               </div>
             </button>
 
-            {/* Varsayılanı indir - bu konumları koda varsayılan yapmak için (Kaydet'in yanında) */}
+            {/* Varsayılanı indir - tüm birimler (açık + kapalı) dahil komple konumları indir */}
             <button
               onClick={() => {
                 const allCurrentPositions: Record<string, { x: number; y: number }> = {}
@@ -2962,7 +2964,10 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
                 })
                 const detailPreserved = getDetailPositionsToPreserve()
                 const finalPositions = { ...customPositions, ...detailPreserved, ...allCurrentPositions }
-                const payload = { orgData: data, positions: finalPositions }
+                // Tüm koordinatörlerin detay pozisyonları (kapalı birimler dahil) - eksik olanlara varsayılan ekle
+                const defaultDetails = getDefaultDetailPositionsForAllCoordinators(data, finalPositions)
+                const fullPositions = { ...defaultDetails, ...finalPositions }
+                const payload = { orgData: data, positions: fullPositions }
                 const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
                 const url = URL.createObjectURL(blob)
                 const a = document.createElement('a')
@@ -2970,7 +2975,7 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
                 a.download = 'default-layout.json'
                 a.click()
                 URL.revokeObjectURL(url)
-                showToast('default-layout.json indirildi. FLOW/data/ içine koyup scripti çalıştırın.', 'success', 6000)
+                showToast('default-layout.json indirildi (tüm birimler dahil). FLOW/data/ içine koyup scripti çalıştırın.', 'success', 6000)
               }}
               className="backdrop-blur-sm rounded-lg px-4 py-2 shadow-lg border cursor-pointer hover:scale-105 transition-transform bg-amber-500 border-amber-400 hover:bg-amber-600"
               title="Bu konumları koda varsayılan yap (default-layout.json indir)"
