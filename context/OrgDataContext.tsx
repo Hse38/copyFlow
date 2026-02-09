@@ -1161,6 +1161,25 @@ function cleanDuplicateIds(orgData: OrgData): OrgData {
 
 const initialData = cleanDuplicateIds(initialDataRaw)
 
+// Koordinatörler (beyaz kutular) sarı sıranın altında kalsın - Firebase'den gelen bozuk y değerlerini düzelt
+const COORD_MIN_Y = 650
+function sanitizePositions(val: Record<string, { x: number; y: number }> | null): Record<string, { x: number; y: number }> {
+  if (!val || typeof val !== 'object') return {}
+  const coordIds = new Set((initialData.coordinators || []).map((c: Coordinator) => c.id))
+  const out: Record<string, { x: number; y: number }> = {}
+  for (const id of Object.keys(val)) {
+    const pos = val[id]
+    if (!pos || typeof pos.x !== 'number' || typeof pos.y !== 'number') continue
+    if (coordIds.has(id) && pos.y < COORD_MIN_Y) {
+      const def = initialData.coordinators?.find((c: Coordinator) => c.id === id)
+      out[id] = def?.position ? { ...def.position } : { x: pos.x, y: 850 }
+    } else {
+      out[id] = pos
+    }
+  }
+  return out
+}
+
 // Production'da ilk state boş: Firebase cevabı gelene kadar org.json gösterilmez (gizli sekme / farklı cihaz doğru veriyi görsün)
 const emptyOrgData: OrgData = { management: [], executives: [], mainCoordinators: [], coordinators: [] }
 
@@ -1289,7 +1308,8 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
         get(ref(database, `positions/${activeProjectId}`)).then((posSnap) => {
           const posVal = posSnap.val()
           if (posVal && Object.keys(posVal).length > 0) {
-            setPositions(posVal)
+            const sanitized = sanitizePositions(posVal)
+            setPositions(Object.keys(sanitized).length > 0 ? sanitized : posVal)
             console.log('📥 [PRODUCTION] Pozisyonlar (timeout path) yüklendi:', Object.keys(posVal).length)
           }
           setPositionsSnapshotReceived(true)
@@ -1573,7 +1593,8 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
         get(ref(database, `positions/${activeProjectId}`)).then((posSnap) => {
           const posVal = posSnap.val()
           if (posVal && Object.keys(posVal).length > 0) {
-            setPositions(posVal)
+            const sanitized = sanitizePositions(posVal)
+            setPositions(Object.keys(sanitized).length > 0 ? sanitized : posVal)
             console.log('📥 [PRODUCTION] Pozisyonlar (veri yok path) yüklendi:', Object.keys(posVal).length)
           }
           setPositionsSnapshotReceived(true)
@@ -1612,7 +1633,8 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
         get(ref(database, `positions/${activeProjectId}`)).then((posSnap) => {
           const posVal = posSnap.val()
           if (posVal && Object.keys(posVal).length > 0) {
-            setPositions(posVal)
+            const sanitized = sanitizePositions(posVal)
+            setPositions(Object.keys(sanitized).length > 0 ? sanitized : posVal)
             console.log('📥 [PRODUCTION] Pozisyonlar (hata path) yüklendi:', Object.keys(posVal).length)
           }
           setPositionsSnapshotReceived(true)
@@ -1629,11 +1651,12 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
       const val = snapshot.val()
       if (val && Object.keys(val).length > 0) {
         setPositionsSnapshotReceived(true)
-        console.log('📥 [PRODUCTION] Pozisyonlar güncellendi (Firebase\'den):', Object.keys(val).length, 'node')
-        // State'i güncelle - sadece gerçekten değişiklik varsa
+        const valToUse = sanitizePositions(val)
+        const finalVal = Object.keys(valToUse).length > 0 ? valToUse : val
+        console.log('📥 [PRODUCTION] Pozisyonlar güncellendi (Firebase\'den):', Object.keys(finalVal).length, 'node')
         setPositions(prev => {
           const prevStr = JSON.stringify(prev)
-          const newStr = JSON.stringify(val)
+          const newStr = JSON.stringify(finalVal)
           if (prevStr === newStr) {
             console.log('  ℹ️ Pozisyonlar değişmedi, state güncellenmedi')
             return prev
@@ -1644,8 +1667,8 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
           setData(currentData => {
             let hasChanges = false
             const updatedExecutives = currentData.executives.map(exec => {
-              if (val[exec.id]) {
-                const newPosition = val[exec.id]
+              if (finalVal[exec.id]) {
+                const newPosition = finalVal[exec.id]
                 // Sadece pozisyon gerçekten değiştiyse güncelle
                 if (exec.position.x !== newPosition.x || exec.position.y !== newPosition.y) {
                   hasChanges = true
@@ -1658,8 +1681,8 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
             
             // Management array'indeki position değerlerini de güncelle
             const updatedManagement = currentData.management.map(mgmt => {
-              if (val[mgmt.id]) {
-                const newPosition = val[mgmt.id]
+              if (finalVal[mgmt.id]) {
+                const newPosition = finalVal[mgmt.id]
                 if (mgmt.position.x !== newPosition.x || mgmt.position.y !== newPosition.y) {
                   hasChanges = true
                   console.log(`  📍 Management pozisyonu güncellendi: ${mgmt.id} -> (${newPosition.x}, ${newPosition.y})`)
@@ -1671,8 +1694,8 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
             
             // MainCoordinators array'indeki position değerlerini de güncelle
             const updatedMainCoordinators = currentData.mainCoordinators.map(mc => {
-              if (val[mc.id]) {
-                const newPosition = val[mc.id]
+              if (finalVal[mc.id]) {
+                const newPosition = finalVal[mc.id]
                 if (mc.position.x !== newPosition.x || mc.position.y !== newPosition.y) {
                   hasChanges = true
                   console.log(`  📍 MainCoordinator pozisyonu güncellendi: ${mc.id} -> (${newPosition.x}, ${newPosition.y})`)
@@ -1684,8 +1707,8 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
             
             // Coordinators array'indeki position değerlerini de güncelle
             const updatedCoordinators = currentData.coordinators.map(coord => {
-              if (val[coord.id]) {
-                const newPosition = val[coord.id]
+              if (finalVal[coord.id]) {
+                const newPosition = finalVal[coord.id]
                 if (coord.position.x !== newPosition.x || coord.position.y !== newPosition.y) {
                   hasChanges = true
                   console.log(`  📍 Coordinator pozisyonu güncellendi: ${coord.id} -> (${newPosition.x}, ${newPosition.y})`)
@@ -1712,7 +1735,7 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
             return currentData
           })
           
-          return val
+          return finalVal
         })
       } else {
         setPositions(prev => {

@@ -7,7 +7,7 @@
       "parent": "t3-vakfi-koordinatorlukleri",
       "position": {
         "x": 280,
-        "y": 700
+        "y": 850
       },
       "responsibilities": [
         "Yönetime bağlı birimlerin koordinasyonu"
@@ -205,7 +205,7 @@
       "parent": "t3-vakfi-koordinatorlukleri",
       "position": {
         "x": 410,
-        "y": 700
+        "y": 850
       },
       "responsibilities": [
         "Burs programı stratejisi ve yönetimi",
@@ -266,7 +266,7 @@
       "parent": "t3-vakfi-koordinatorlukleri",
       "position": {
         "x": 540,
-        "y": 700
+        "y": 850
       },
       "responsibilities": [
         "Mimari strateji ve konsept yönetimi",
@@ -317,7 +317,7 @@
       "parent": "t3-vakfi-koordinatorlukleri",
       "position": {
         "x": 670,
-        "y": 700
+        "y": 850
       },
       "responsibilities": [
         "İK strateji ve politika yönetimi",
@@ -378,7 +378,7 @@
       "parent": "t3-vakfi-koordinatorlukleri",
       "position": {
         "x": 800,
-        "y": 700
+        "y": 850
       },
       "responsibilities": [
         "Girişim programları strateji ve yönetimi",
@@ -539,7 +539,7 @@
       "parent": "t3-vakfi-koordinatorlukleri",
       "position": {
         "x": 930,
-        "y": 700
+        "y": 850
       },
       "responsibilities": [
         "Eğitim stratejisi ve program yönetimi",
@@ -726,7 +726,7 @@
       "parent": "t3-vakfi-koordinatorlukleri",
       "position": {
         "x": 1060,
-        "y": 700
+        "y": 850
       },
       "responsibilities": [
         "IT altyapı yönetimi",
@@ -835,7 +835,7 @@
       "parent": "t3-vakfi-koordinatorlukleri",
       "position": {
         "x": 1190,
-        "y": 700
+        "y": 850
       },
       "position": {
         "x": 8000,
@@ -994,7 +994,7 @@
       "parent": "t3-vakfi-koordinatorlukleri",
       "position": {
         "x": 1320,
-        "y": 700
+        "y": 850
       },
       "responsibilities": [
         "DENEYAP Türkiye programının genel yönetimi",
@@ -1180,7 +1180,7 @@
       "parent": "t3-vakfi-koordinatorlukleri",
       "position": {
         "x": 1450,
-        "y": 700
+        "y": 850
       },
       "responsibilities": [
         "Proje genel koordinasyonu",
@@ -1264,7 +1264,7 @@
       "parent": "teknofest-koordinatorlukleri",
       "position": {
         "x": 1000,
-        "y": 700
+        "y": 850
       },
       "responsibilities": [
         "Ulaşım planlaması",
@@ -1290,7 +1290,7 @@
       "parent": "teknofest-koordinatorlukleri",
       "position": {
         "x": 1070,
-        "y": 700
+        "y": 850
       },
       "responsibilities": [
         "Ticari süreç ve satış stratejisi yönetimi",
@@ -1341,7 +1341,7 @@
       "parent": "teknofest-koordinatorlukleri",
       "position": {
         "x": 1140,
-        "y": 700
+        "y": 850
       },
       "responsibilities": [
         "Fuar ve festival alan planlaması",
@@ -1402,7 +1402,7 @@
       "parent": "teknofest-koordinatorlukleri",
       "position": {
         "x": 1280,
-        "y": 700
+        "y": 850
       },
       "responsibilities": [
         "Operasyon stratejisi ve alan planlaması",
@@ -1463,7 +1463,7 @@
       "parent": "t3-teknofest-koordinatorlukleri",
       "position": {
         "x": 720,
-        "y": 700
+        "y": 850
       },
       "responsibilities": [
         "İdari operasyon stratejisi ve yönetimi",
@@ -1805,7 +1805,7 @@
       "parent": "t3-teknofest-koordinatorlukleri",
       "position": {
         "x": 880,
-        "y": 700
+        "y": 850
       },
       "responsibilities": [
         "İletişim stratejisi yönetimi",
@@ -1991,7 +1991,7 @@
       ],
       "position": {
         "x": 350,
-        "y": 700
+        "y": 850
       },
       "parent": "kure",
       "hasDetailPage": true,
