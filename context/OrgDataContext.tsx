@@ -1284,10 +1284,17 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
           setData(cleanDuplicateIds(initialData))
         }
       } else {
-        // Production: Firebase cevap vermediyse varsayılan şemayı göster (boş ekran kalmasın)
+        // Production: timeout - varsayılan şema; pozisyonları get() ile çek (Kaydet ile kaydedilen yerler görünsün)
         setData(cleanDuplicateIds(initialData))
-        setPositionsSnapshotReceived(true)
-        console.log('✅ Timeout - varsayılan şema gösteriliyor (Firebase yavaş/bağlantı yok)')
+        get(ref(database, `positions/${activeProjectId}`)).then((posSnap) => {
+          const posVal = posSnap.val()
+          if (posVal && Object.keys(posVal).length > 0) {
+            setPositions(posVal)
+            console.log('📥 [PRODUCTION] Pozisyonlar (timeout path) yüklendi:', Object.keys(posVal).length)
+          }
+          setPositionsSnapshotReceived(true)
+        }).catch(() => setPositionsSnapshotReceived(true))
+        console.log('✅ Timeout - varsayılan şema (pozisyonlar Firebase\'den çekildi)')
       }
       
       setIsLoading(false)
@@ -1560,10 +1567,17 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
           }
         }
       } else {
-        // Firebase'de veri yoksa varsayılan şemayı göster (node'lar kaybolmasın)
+        // Firebase'de veri yoksa varsayılan şema; POZİSYONLARI hemen Firebase'den çek (Kaydet ile kaydedilen yerler aynen görünsün)
         console.log('⚠️ [PRODUCTION] Firebase\'de veri yok - varsayılan şema gösteriliyor.')
         setData(cleanDuplicateIds(initialData))
-        setPositionsSnapshotReceived(true)
+        get(ref(database, `positions/${activeProjectId}`)).then((posSnap) => {
+          const posVal = posSnap.val()
+          if (posVal && Object.keys(posVal).length > 0) {
+            setPositions(posVal)
+            console.log('📥 [PRODUCTION] Pozisyonlar (veri yok path) yüklendi:', Object.keys(posVal).length)
+          }
+          setPositionsSnapshotReceived(true)
+        }).catch(() => setPositionsSnapshotReceived(true))
       }
       clearTimeout(loadingTimeout)
       setIsLoading(false)
@@ -1592,10 +1606,17 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
           setData(cleanDuplicateIds(initialData))
         }
       } else {
-        // Production: Firebase hata verirse varsayılan şemayı göster (ekran boş kalmasın)
+        // Production: Firebase hata verirse varsayılan şema; POZİSYONLARI get() ile çek (gizli sekme/başkası doğru görsün)
         console.log('🔄 Production Firebase hatası - varsayılan şema gösteriliyor.')
         setData(cleanDuplicateIds(initialData))
-        setPositionsSnapshotReceived(true)
+        get(ref(database, `positions/${activeProjectId}`)).then((posSnap) => {
+          const posVal = posSnap.val()
+          if (posVal && Object.keys(posVal).length > 0) {
+            setPositions(posVal)
+            console.log('📥 [PRODUCTION] Pozisyonlar (hata path) yüklendi:', Object.keys(posVal).length)
+          }
+          setPositionsSnapshotReceived(true)
+        }).catch(() => setPositionsSnapshotReceived(true))
       }
       
       setIsLoading(false)
