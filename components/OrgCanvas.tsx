@@ -2770,9 +2770,10 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
           onPaneContextMenu={handlePaneContextMenu}
           onSelectionChange={handleSelectionChange}
           onNodeClick={(_, node) => {
-            // Toplumsal Çalışmalar Koordinatörlüğü'ne tıklandığında haritayı node altında göster
+            // Toplumsal Çalışmalar'a tıklandığında haritayı kapat (sol panel + node altı harita)
             if (node.id === 'toplumsal-calismalar') {
-              setTurkeyMapExpanded(prev => !prev)
+              setTurkeyMapOpen(false)
+              setTurkeyMapExpanded(false)
               return
             }
             // Küre Koordinatörlüğü'ne tıklandığında expand/collapse
@@ -2870,6 +2871,42 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
                 </svg>
               )}
             </div>
+
+            {/* Kaydet - Yerleri ayarladıktan sonra tıklayınca tamamen kaydeder, kayma olmaz */}
+            <button
+              onClick={() => {
+                const allCurrentPositions: Record<string, { x: number; y: number }> = {}
+                flowNodes.forEach(node => {
+                  allCurrentPositions[node.id] = { x: node.position.x, y: node.position.y }
+                })
+                const finalPositions = { ...customPositions, ...allCurrentPositions }
+                updateFirebasePositions(finalPositions)
+                setLocalPositions(finalPositions)
+                const allConnections = flowEdges.map(edge => ({
+                  source: edge.source,
+                  target: edge.target,
+                  sourceHandle: edge.sourceHandle || 'bottom-source',
+                  targetHandle: edge.targetHandle || 'top',
+                  waypoints: edge.data?.waypoints || [],
+                  data: edge.data || {}
+                }))
+                allConnections.forEach(conn => {
+                  removeFirebaseConnection(conn.source, conn.target)
+                  addFirebaseConnection(conn)
+                })
+                saveData()
+                showToast('Yerler ve veriler kaydedildi. Yenileyince kayma olmaz.', 'success')
+              }}
+              className="backdrop-blur-sm rounded-lg px-4 py-2 shadow-lg border cursor-pointer hover:scale-105 transition-transform bg-gradient-to-r from-blue-500 to-indigo-600 border-blue-400 hover:from-blue-600 hover:to-indigo-700"
+              title="Yerleri ve tüm veriyi kaydet (yenilemede kayma olmaz)"
+            >
+              <div className="flex items-center gap-2">
+                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+                </svg>
+                <span className="text-white font-semibold text-sm">Kaydet</span>
+              </div>
+            </button>
 
             {/* Personel butonu */}
             {/* TÜM PERSONEL BUTONU - ŞİMDİLİK KAPALI */}
