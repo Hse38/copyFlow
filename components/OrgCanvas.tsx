@@ -2971,6 +2971,36 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
               </div>
             </button>
 
+            {/* Varsayılanı indir - bu konumları koda varsayılan yapmak için (Kaydet'in yanında) */}
+            <button
+              onClick={() => {
+                const allCurrentPositions: Record<string, { x: number; y: number }> = {}
+                flowNodes.forEach(node => {
+                  allCurrentPositions[node.id] = { x: node.position.x, y: node.position.y }
+                })
+                const detailPreserved = getDetailPositionsToPreserve()
+                const finalPositions = { ...customPositions, ...detailPreserved, ...allCurrentPositions }
+                const payload = { orgData: data, positions: finalPositions }
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
+                const url = URL.createObjectURL(blob)
+                const a = document.createElement('a')
+                a.href = url
+                a.download = 'default-layout.json'
+                a.click()
+                URL.revokeObjectURL(url)
+                showToast('default-layout.json indirildi. FLOW/data/ içine koyup scripti çalıştırın.', 'success', 6000)
+              }}
+              className="backdrop-blur-sm rounded-lg px-4 py-2 shadow-lg border cursor-pointer hover:scale-105 transition-transform bg-amber-500 border-amber-400 hover:bg-amber-600"
+              title="Bu konumları koda varsayılan yap (default-layout.json indir)"
+            >
+              <div className="flex items-center gap-2">
+                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span className="text-white font-semibold text-sm">Varsayılanı indir</span>
+              </div>
+            </button>
+
             {/* Personel butonu */}
             {/* TÜM PERSONEL BUTONU - ŞİMDİLİK KAPALI */}
             {/* <button
