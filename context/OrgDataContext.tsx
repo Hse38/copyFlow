@@ -1161,8 +1161,13 @@ function cleanDuplicateIds(orgData: OrgData): OrgData {
 
 const initialData = cleanDuplicateIds(initialDataRaw)
 
+// Production'da ilk state boş: Firebase cevabı gelene kadar org.json gösterilmez (gizli sekme / farklı cihaz doğru veriyi görsün)
+const emptyOrgData: OrgData = { management: [], executives: [], mainCoordinators: [], coordinators: [] }
+
 export function OrgDataProvider({ children }: { children: ReactNode }) {
-  const [data, setData] = useState<OrgData>(initialData)
+  const [data, setData] = useState<OrgData>(() =>
+    getUseLocalOnly() ? initialData : emptyOrgData
+  )
   const [projects, setProjects] = useState<Project[]>([])
   const [activeProjectId, setActiveProjectId] = useState<string>('main')
   const [isLocked, setIsLocked] = useState<boolean>(false)
