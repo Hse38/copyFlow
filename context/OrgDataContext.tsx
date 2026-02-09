@@ -1291,7 +1291,7 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
       }
       
       setIsLoading(false)
-    }, 5000)
+    }, 2000)
     
     if (USE_LOCAL_ONLY) {
       // localStorage'dan verileri yükle (activeProjectId'ye göre)
@@ -1562,8 +1562,8 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
       } else {
         // Firebase'de veri yoksa varsayılan şemayı göster (node'lar kaybolmasın)
         console.log('⚠️ [PRODUCTION] Firebase\'de veri yok - varsayılan şema gösteriliyor.')
-        console.log('  - Kaydet ile Firebase\'e yazabilirsiniz.')
         setData(cleanDuplicateIds(initialData))
+        setPositionsSnapshotReceived(true)
       }
       clearTimeout(loadingTimeout)
       setIsLoading(false)
@@ -1571,7 +1571,6 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
       console.error('❌❌❌ [PRODUCTION] Firebase veri okuma hatası:', error)
       clearTimeout(loadingTimeout)
       
-      // Lokalde çalışıyorsa ve Firebase hatası varsa localStorage'dan yükle
       const hostname = typeof window !== 'undefined' ? window.location.hostname : ''
       const isLocalhost = hostname === 'localhost' || hostname === '127.0.0.1'
       
@@ -1582,20 +1581,21 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
           const savedData = localStorage.getItem(`orgData_${projectId}`)
           if (savedData) {
             const parsedData = JSON.parse(savedData)
-            const cleanedData = cleanDuplicateIds(parsedData)
-            setData(cleanedData)
+            setData(cleanDuplicateIds(parsedData))
           } else {
             setData(cleanDuplicateIds(initialData))
           }
-          
           const savedPositions = localStorage.getItem(`orgPositions_${projectId}`)
-          if (savedPositions) {
-            setPositions(JSON.parse(savedPositions))
-          }
+          if (savedPositions) setPositions(JSON.parse(savedPositions))
         } catch (localError) {
           console.error('localStorage yükleme hatası:', localError)
           setData(cleanDuplicateIds(initialData))
         }
+      } else {
+        // Production: Firebase hata verirse varsayılan şemayı göster (ekran boş kalmasın)
+        console.log('🔄 Production Firebase hatası - varsayılan şema gösteriliyor.')
+        setData(cleanDuplicateIds(initialData))
+        setPositionsSnapshotReceived(true)
       }
       
       setIsLoading(false)
