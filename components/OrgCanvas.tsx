@@ -125,6 +125,7 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
     customConnections: firebaseConnections,
     addConnection: addFirebaseConnection,
     removeConnection: removeFirebaseConnection,
+    pushConnectionsToFirebase,
     updateConnection: updateFirebaseConnection,
     isLoading
   } = useOrgData()
@@ -2941,8 +2942,9 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
                   removeFirebaseConnection(conn.source, conn.target)
                   addFirebaseConnection(conn)
                 })
+                pushConnectionsToFirebase(allConnections)
                 saveData()
-                showToast('Yerler ve veriler kaydedildi. Yenileyince kayma olmaz.', 'success')
+                showToast('Yerler ve veriler kaydedildi. Herkes aynı veriyi görür (Firebase).', 'success')
               }}
               className="backdrop-blur-sm rounded-lg px-4 py-2 shadow-lg border cursor-pointer hover:scale-105 transition-transform bg-gradient-to-r from-blue-500 to-indigo-600 border-blue-400 hover:from-blue-600 hover:to-indigo-700"
               title="Yerleri ve tüm veriyi kaydet (yenilemede kayma olmaz)"

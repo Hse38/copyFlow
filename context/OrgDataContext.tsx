@@ -278,6 +278,7 @@ interface OrgDataContextType {
     data?: any;
   }) => void
   removeConnection: (source: string, target: string) => void
+  pushConnectionsToFirebase: (connections: Array<{ source: string; target: string; sourceHandle?: string; targetHandle?: string; waypoints?: Array<{ x: number; y: number }>; data?: any }>) => void
   updateConnection: (source: string, target: string, updates: {
     sourceHandle?: string;
     targetHandle?: string;
@@ -1839,7 +1840,6 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
     try {
       if (USE_LOCAL_ONLY) {
         setData(newData)
-        // localStorage'a kaydet (activeProjectId'ye göre)
         try {
           const projectId = activeProjectId || 'main'
           localStorage.setItem(`orgData_${projectId}`, JSON.stringify(newData))
@@ -1847,6 +1847,12 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
         } catch (error) {
           console.error('localStorage kaydetme hatası:', error)
           throw error
+        }
+        // Lokalden de Firebase'e yaz ki canlıdaki herkes görsün
+        const projectId = activeProjectId || 'main'
+        if (projectId) {
+          const cleaned = removeUndefined(newData) as OrgData
+          set(ref(database, `orgData/${projectId}`), cleaned).catch((e) => console.warn('Firebase orgData yazılamadı:', e))
         }
         return
       }
@@ -1973,6 +1979,11 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
         return currentData
       })
       
+      // Lokalden de Firebase'e yaz ki canlıdaki herkes görsün
+      const projectId = activeProjectId || 'main'
+      if (projectId) {
+        set(ref(database, `positions/${projectId}`), newPositions).catch((e) => console.warn('Firebase positions yazılamadı:', e))
+      }
       return
     }
     if (activeProjectId) {
@@ -2179,21 +2190,27 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
     }
   }, [activeProjectId, customConnections])
 
+  // Bağlantı listesini Firebase'e yaz (lokalden Kaydet'te herkese yansısın)
+  const pushConnectionsToFirebase = useCallback((connections: Array<{ source: string; target: string; sourceHandle?: string; targetHandle?: string; waypoints?: Array<{ x: number; y: number }>; data?: any }>) => {
+    const projectId = activeProjectId || 'main'
+    if (projectId) {
+      set(ref(database, `connections/${projectId}`), connections).catch((e) => console.warn('Firebase connections yazılamadı:', e))
+    }
+  }, [activeProjectId])
+
   // Kilit durumunu değiştir
   const setLocked = useCallback((locked: boolean) => {
-    // ANINDA local state güncelle (UI hemen tepki versin, Firebase round-trip beklemesin)
     setIsLocked(locked)
     
     if (USE_LOCAL_ONLY) {
-      // localStorage'a kaydet
       try {
         localStorage.setItem('orgLocked', locked.toString())
       } catch (error) {
         console.error('localStorage kilit durumu kaydetme hatası:', error)
       }
+      set(ref(database, 'settings/locked'), locked).catch(() => {})
       return
     }
-    // Firebase'e de yaz (diğer kullanıcılar için)
     set(ref(database, 'settings/locked'), locked)
   }, [])
 
@@ -3702,6 +3719,7 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
       updatePositions,
       addConnection,
       removeConnection,
+      pushConnectionsToFirebase,
       updateConnection,
     }}>
       {children}
