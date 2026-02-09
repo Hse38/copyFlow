@@ -1338,6 +1338,7 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
     if (!activeProjectId) {
       clearTimeout(loadingTimeout)
       setIsLoading(false)
+      setPositionsSnapshotReceived(true)
       return
     }
 

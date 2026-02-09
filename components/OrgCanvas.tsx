@@ -294,8 +294,14 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
   // Yerel pozisyon cache (hemen ekrana yansıtmak için)
   const [localPositions, setLocalPositions] = useState<Record<string, { x: number; y: number }>>({})
 
-  // Node'ları SADECE pozisyon snapshot'ı alındıktan sonra göster (kayma olmasın)
-  const positionsReady = !isLoading && positionsSnapshotReceived
+  // Node'ları pozisyon snapshot'ı alındıktan sonra göster (kayma olmasın)
+  // Fallback: 2.5 sn içinde snapshot gelmezse yine de şablonu göster (boş ekran kalmasın)
+  const [forceShowAfterTimeout, setForceShowAfterTimeout] = useState(false)
+  useEffect(() => {
+    const t = setTimeout(() => setForceShowAfterTimeout(true), 2500)
+    return () => clearTimeout(t)
+  }, [])
+  const positionsReady = (!isLoading && positionsSnapshotReceived) || forceShowAfterTimeout
 
   // localStorage yedeği: sayfa açılır açılmaz kayıtlı pozisyonları oku (ilk karede doğru yerler)
   useEffect(() => {
