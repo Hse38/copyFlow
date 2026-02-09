@@ -1,0 +1,2872 @@
+{
+  "orgData": {
+    "coordinators": [
+      {
+        "description": "Yönetime doğrudan bağlı birimler",
+        "hasDetailPage": true,
+        "id": "yonetime-bagli-birimler",
+        "parent": "t3-vakfi-koordinatorlukleri",
+        "position": {
+          "x": 280,
+          "y": 850
+        },
+        "responsibilities": [
+          "Yönetime bağlı birimlerin koordinasyonu"
+        ],
+        "subUnits": [
+          {
+            "description": "Satın alma ve tedarik işlemleri",
+            "id": "satin-alma-sorumlusu",
+            "people": [
+              {
+                "id": "ismail-ulucam",
+                "name": "İSMAİL ULUÇAM",
+                "title": "SATIN ALMA SORUMLUSU",
+                "university": "İSTANBUL ÜNİVERSİTESİ",
+                "department": "ULUSLARARASI İLİŞKİLER",
+                "hireDate": "2/26/24",
+                "seniority": "1 yıl 10 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1w1PLyGfT_kY0KCXFbg4Ac88HRMBILEHj/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Tedarik ve Piyasa Araştırması",
+              "Teklif, Pazarlık ve Sipariş Yönetimi",
+              "Termin, Kalite ve Tedarikçi Takibi",
+              "Fatura ve Ödeme Süreç Koordinasyonu"
+            ],
+            "title": "SATIN ALMA SORUMLUSU"
+          },
+          {
+            "description": "ERP sistem yönetimi ve süreçleri",
+            "id": "erp-sistem-sorumlusu",
+            "people": [
+              {
+                "id": "haluk-sakir-ekinci",
+                "name": "HALUK ŞAKİR EKİNCİ",
+                "title": "UZMAN YARDIMCISI/ERP SİSTEM SORUMLUSU",
+                "university": "15 TEMMUZ ŞEHİTLERİ ANADOLU İMAMHATİP LİSESİ",
+                "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+                "hireDate": "12/20/24",
+                "seniority": "1 yıl 0 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1nD7PSA1LFqT6_SjjpFugJJTMJZdG2PUp/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "ERP Süreç ve Veri Yönetimi",
+              "Depo ve Satın Alma Modül Takibi",
+              "Sistem İyileştirme ve Hata Yönetimi",
+              "Kullanıcı Destek ve Eğitim Süreçleri"
+            ],
+            "title": "ERP SISTEM SORUMLUSU"
+          },
+          {
+            "description": "Proje geliştirme ve mentörlük",
+            "id": "proje-mentoru",
+            "people": [
+              {
+                "id": "mustafa-kara",
+                "name": "MUSTAFA KARA",
+                "title": "KIDEMLİ UZMAN/ PROJE MENTÖRÜ",
+                "university": "ANADOLU ÜNİVERSİTESİ",
+                "department": "SINIF ÖĞRETMENLİĞİ- EDEBİYAT BÖLÜMÜ",
+                "hireDate": "9/25/25",
+                "seniority": "0 yıl 3 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1kzXKSrvDHhEctZF6TZuKxN9LJOgHiV40/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Eğitim ve Proje Planlama",
+              "Proje Geliştirme ve Mentörlük",
+              "Yarışma ve Sergi Hazırlıkları",
+              "Öğrenci Gelişim ve Performans Takibi"
+            ],
+            "title": "PROJE MENTÖRÜ"
+          },
+          {
+            "description": "Kalite yönetimi ve süreç iyileştirme",
+            "id": "toplam-kalite-yonetimi",
+            "people": [
+              {
+                "id": "abdullah-emre-can-seckin",
+                "name": "ABDULLAH EMRE CAN SEÇKİN",
+                "title": "UZMAN (U2)/TOPLAM KALİTE YÖNETİMİ",
+                "university": "SAKARYA ÜNİVERSİTESİ",
+                "department": "MAKİNE MÜHENDİSLİĞİ",
+                "hireDate": "10/10/22",
+                "seniority": "3 yıl 3 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1y-UY4QwoY_QHWsO_bH4ClD6Lz7YLsChF/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Kalite Süreç ve Dokümantasyon Yönetimi",
+              "İç Denetim ve Uygunsuzluk Yönetimi",
+              "KPI, Risk ve Süreç Performans Takibi",
+              "Sürekli İyileştirme ve Kalite Kültürü"
+            ],
+            "title": "TOPLAM KALITE YÖNETIMI"
+          },
+          {
+            "description": "Üst yönetim destek ve koordinasyon",
+            "id": "yonetici-asistani",
+            "people": [
+              {
+                "id": "aysegul-sahin",
+                "name": "AYŞEGÜL ŞAHİN",
+                "title": "YÖNETİCİ ASİSTANI",
+                "university": "KARADENİZ TEKNİK ÜNİVERSİTESİ",
+                "department": "MALİYE",
+                "hireDate": "9/19/23",
+                "seniority": "2 yıl 3 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1w_AOGuIs1qqMiijhFtBLYlmJfHsLU0rH/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Üst Yönetim Takvim ve Toplantı Yönetimi",
+              "Kurumsal Yazışma ve İmza Süreçleri",
+              "TEKNOFEST Toplantı ve Raporlama Operasyonu",
+              "Dijital Platform ve İletişim Koordinasyonu"
+            ],
+            "title": "YÖNETICI ASISTANI"
+          },
+          {
+            "description": "Kurumsal iletişim ve marka yönetimi",
+            "id": "iletisim-uzmani",
+            "people": [
+              {
+                "id": "rumeysa-ay",
+                "name": "RUMEYSA AY",
+                "title": "UZMAN (U2)/İLETİŞİM UZMANI",
+                "university": "BOĞAZİÇİ ÜNİVERSİTESİ",
+                "department": "SOSYOLOJİ",
+                "hireDate": "11/4/24",
+                "seniority": "1 yıl 2 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1kmChaVEyhvH230tgLrUQ5pwTUc8iSmlE/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Kurumsal Marka ve İletişim Stratejisi",
+              "Yönetim Kurulu Başkanı Görünürlük ve Temsil Süreçleri",
+              "Stratejik Proje Konumlandırma ve Lansman Yönetimi",
+              "Sosyal Etki, Rekabet Analizi ve Stratejik Raporlama"
+            ],
+            "title": "İLETIŞIM UZMANI"
+          },
+          {
+            "id": "muhasebe-birimi",
+            "title": "MUHASEBE",
+            "description": "Mali işler ve muhasebe",
+            "people": [
+              {
+                "id": "serkan-uzun",
+                "name": "SERKAN UZUN",
+                "title": "ALAN UZMANI (AU1)",
+                "university": "ANADOLU ÜNİVERSİTESİ",
+                "department": "MALİYE",
+                "hireDate": "4/22/19",
+                "seniority": "6 yıl 8 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1vvMXMtCzbmbsITZMPrhrehAJhiRyx3xD/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "muhlis-semiz",
+                "name": "MUHLİS SEMİZ",
+                "title": "UZMAN (U1)",
+                "university": "ULUDAĞ ÜNİVERSİTESİ",
+                "department": "MALİYE",
+                "hireDate": "6/5/23",
+                "seniority": "2 yıl 7 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1aiYYzAzLuXGIH3PmxvjA14x8O4zUJlfq/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Muhasebe ve mevzuat yönetimi",
+              "Bütçe, nakit akışı ve ödeme süreçleri",
+              "Bordro, personel ve burs işlemleri",
+              "TEKNOFEST ve ticari işletme mali yönetimi",
+              "Faturalama ve muhasebe kayıt işlemleri",
+              "Finansal raporlama ve iç kontrol desteği"
+            ]
+          }
+        ],
+        "title": "YÖNETIME BAĞLI BIRIMLER"
+      },
+      {
+        "coordinator": {
+          "department": "ULUSLARARASI FİNANS VE KATILIM BANKACILIĞI",
+          "name": "ERKUT KALKAVAN",
+          "title": "KOORDİNATÖR/İL SORUMLUSU",
+          "university": "İSTANBUL SABAHATTİN ZAİM ÜNİVERSİTESİ",
+          "hireDate": "6/12/23",
+          "seniority": "2 yıl 7 ay",
+          "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1g0oS9sK7uJL4JlABaFprFTz1zmpuiYx6/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+        },
+        "description": "Burs programları yönetimi",
+        "hasDetailPage": true,
+        "id": "bursiyer",
+        "parent": "t3-vakfi-koordinatorlukleri",
+        "position": {
+          "x": 410,
+          "y": 850
+        },
+        "responsibilities": [
+          "Burs programı stratejisi ve yönetimi",
+          "Bursiyer seçme ve yerleştirme süreçlerinin yürütülmesi",
+          "Gelişim, mentorluk ve mezun ilişkilerinin yönetimi",
+          "İl koordinasyonu ve paydaş yönetimi"
+        ],
+        "subUnits": [
+          {
+            "description": "Bursiyer seçme, yerleştirme ve yönetim süreçleri",
+            "id": "bursiyer-birimi",
+            "people": [
+              {
+                "department": "METALURJİ VE MALZEME MÜHENDİSLİĞİ",
+                "id": "muhammet-ali-demir",
+                "name": "MUHAMMET ALİ DEMİR",
+                "title": "UZMAN YARDIMCISI",
+                "university": "ERVAĞ MERKEZ ANADOLU LİSESİ",
+                "hireDate": "1/13/25",
+                "seniority": "1 yıl 0 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1MD_rt4CJ82lgoCZ054BwHaO3eWloCpgD/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "department": "ARAP DİLİ VE EDEBİYATI",
+                "id": "nur-turhal",
+                "name": "NUR TURHAL",
+                "title": "KIDEMLİ UZMAN",
+                "university": "KAHİRE ÜNİVERSİTESİ",
+                "hireDate": "8/9/21",
+                "seniority": "4 yıl 5 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1AqRw_JwmOKlyv-lotVFh8qtz-dwgT0dm/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Bursiyer seçme ve yerleştirme süreçlerine destek",
+              "Bursiyer dokümantasyon ve süreç takibi",
+              "Operasyonel bursiyer yönetimi",
+              "Etkinlik, ödeme ve destek süreçlerinin yürütülmesi"
+            ],
+            "title": "BURSIYER"
+          }
+        ],
+        "title": "BURSIYER KOORDINATÖRLÜĞÜ"
+      },
+      {
+        "coordinator": {
+          "department": "MİMARLIK",
+          "name": "ESRA ÖZKAFA",
+          "title": "KOORDİNATÖR",
+          "university": "SELÇUK ÜNİVERSİTESİ",
+          "hireDate": "7/4/22",
+          "seniority": "3 yıl 6 ay",
+          "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1QPaewB7aV-ZmlMOZ-B2AD47cUluotUBg/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+        },
+        "description": "Mekan tasarımı ve planlama",
+        "hasDetailPage": true,
+        "id": "mimari-tasarim",
+        "parent": "t3-vakfi-koordinatorlukleri",
+        "position": {
+          "x": 540,
+          "y": 850
+        },
+        "responsibilities": [
+          "Mimari strateji ve konsept yönetimi",
+          "Mekânsal planlama ve uygulama koordinasyonu",
+          "Etkinlik ve festival alan tasarımları",
+          "Tedarikçi ve saha süreç yönetimi"
+        ],
+        "subUnits": [
+          {
+            "description": "Konsept ve uygulama tasarımı, çizim ve modelleme üretimi",
+            "id": "mimari-tasarim-planlama",
+            "people": [
+              {
+                "department": "İÇMİMARLIK",
+                "id": "ebrar-ozata",
+                "name": "EBRAR ÖZATA",
+                "title": "UZMAN (U1)",
+                "university": "MARMARA ÜNİVERSİTESİ",
+                "hireDate": "11/15/23",
+                "seniority": "2 yıl 1 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/19MI4TQ0_0vHW4m6wiGs_YBZ1qg8Fcdm6/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Konsept ve uygulama tasarımı",
+              "Çizim ve modelleme üretimi",
+              "Saha uygulama kontrolü",
+              "Teknik dokümantasyon ve sunumlar"
+            ],
+            "title": "MIMARI TASARIM VE PLANLAMA"
+          }
+        ],
+        "title": "MIMARI TASARIM VE PLANLAMA KOORDINATÖRLÜĞÜ"
+      },
+      {
+        "coordinator": {
+          "department": "HALKLA İLİŞKİLER",
+          "name": "GÜLSÜM ÇOBAN",
+          "title": "KOORDİNATÖR",
+          "university": "BİLGİ ÜNİVERSİTESİ",
+          "hireDate": "8/24/20",
+          "seniority": "5 yıl 4 ay",
+          "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1lAEmfyYPt-KPlCG59RhRgDwSa8whVV4f/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+        },
+        "description": "İnsan kaynakları yönetimi",
+        "hasDetailPage": true,
+        "id": "insan-kaynaklari",
+        "parent": "t3-vakfi-koordinatorlukleri",
+        "position": {
+          "x": 670,
+          "y": 850
+        },
+        "responsibilities": [
+          "İK strateji ve politika yönetimi",
+          "İşe alım ve kadro planlama",
+          "Performans ve gelişim yönetimi",
+          "Ücret, özlük ve mevzuat yönetimi"
+        ],
+        "subUnits": [
+          {
+            "description": "İşe alım, performans, özlük ve personel kayıt yönetimi",
+            "id": "insan-kaynaklari-birimi",
+            "people": [
+              {
+                "department": "ÇEVRE MÜHENDİSLİĞİ",
+                "id": "esma-aslan",
+                "name": "ESMA ASLAN",
+                "title": "UZMAN (U2)",
+                "university": "İSTANBUL ÜNİVERSİTESİ",
+                "hireDate": "12/26/23",
+                "seniority": "2 yıl 0 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1Q_rotDktGK-hS7N0awb13J7KfpKcwzoY/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "department": "PSİKOLOJİK DANIŞMANLIK VE REHBERLİK",
+                "id": "ali-ilker-altmis",
+                "name": "ALİ İLKER ALTMIŞ",
+                "title": "UZMAN (U2)",
+                "university": "YILDIZ TEKNİK ÜNİVERSİTESİ",
+                "hireDate": "2/1/22",
+                "seniority": "3 yıl 11 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/19hcqFlN9EhubRkKoQdUciJLUoRlMIERa/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "İşe alım ve yerleştirme süreçleri",
+              "Performans ve eğitim operasyonları",
+              "Özlük, izin ve personel kayıtlarının yönetimi",
+              "Çalışan deneyimi ve işveren markası geliştirme"
+            ],
+            "title": "İNSAN KAYNAKLARI"
+          }
+        ],
+        "title": "İNSAN KAYNAKLARI KOORDINATÖRLÜĞÜ"
+      },
+      {
+        "coordinator": {
+          "name": "İREM BAYRAKTAR AKSAKAL",
+          "title": "KOORDİNATÖR",
+          "university": "GALATASARAY ÜNİVERSİTESİ",
+          "department": "PAZARLAMA İLETİŞİMİ YÖNETİMİ",
+          "hireDate": "7/5/19",
+          "seniority": "6 yıl 6 ay",
+          "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1c6eW6WCJ9DX48QnQodij2miWZIWHKL_v/edit?usp=sharing&ouid=102371716258983552666&rtpof=true&sd=true"
+        },
+        "description": "Girişimcilik ve inovasyon merkezi yönetimi",
+        "hasDetailPage": true,
+        "id": "t3-girisim-merkezi",
+        "parent": "t3-vakfi-koordinatorlukleri",
+        "position": {
+          "x": 800,
+          "y": 850
+        },
+        "responsibilities": [
+          "Girişim programları strateji ve yönetimi",
+          "Ekosistem ve paydaş yönetimi",
+          "Süreç ve operasyon koordinasyonu",
+          "Raporlama ve performans takibi"
+        ],
+        "subUnits": [
+          {
+            "description": "Girişimci yetiştirme programları ve ekosistem yönetimi",
+            "id": "girisimcilik-ekosistemi",
+            "people": [
+              {
+                "id": "ali-gozukara",
+                "name": "ALİ GÖZÜKARA",
+                "title": "UZMAN (U2)",
+                "university": "İSLAHİYE ANADOLU LİSESİ",
+                "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+                "hireDate": "4/12/21",
+                "seniority": "4 yıl 9 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1G72fQDeo792W49gRmjHIPVKCJY9vviGH/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "mustafa-karamustafa",
+                "name": "MUSTAFA KARAMUSTAFA",
+                "title": "UZMAN (U2)",
+                "university": "İSTANBUL TEKNİK ÜNİVERSİTESİ",
+                "department": "İŞLETME MÜHENDİSLİĞİ",
+                "hireDate": "3/1/24",
+                "seniority": "1 yıl 10 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1qRk8R5pPz5Jkz4KDT_J2pY4kL5nBcR3S/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Girişimci yetiştirme programları (GYP) yönetimi",
+              "DENEYAP Girişim Programı süreçleri",
+              "TEKNOFEST Girişim Programı takibi",
+              "Mentorluk, eğitim ve girişim gelişim takibi"
+            ],
+            "title": "Girişimcilik Ekosistemi"
+          },
+          {
+            "description": "Stratejik iş geliştirme ve ortaklık yönetimi",
+            "id": "stratejik-is-gelistirme-ortakliklar",
+            "people": [
+              {
+                "id": "necmettin-gurses",
+                "name": "NECMETTİN GÜRSES",
+                "title": "UZMAN (U2)",
+                "university": "İSTANBUL BİLGİ ÜNİVERSİTESİ",
+                "department": "ULUSLARARASI İLİŞKİLER",
+                "hireDate": "7/1/24",
+                "seniority": "1 yıl 6 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1FKwzifIrny5Wq1UrwuYKKQn01ZJjw5bZ/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "nazli-ozbagli",
+                "name": "NAZLI ÖZBAĞLI",
+                "title": "UZMAN (U1)",
+                "university": "BOĞAZİÇİ ÜNİVERSİTESİ",
+                "department": "İŞLETME",
+                "hireDate": "6/12/23",
+                "seniority": "2 yıl 7 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1rSk8R5pPz5Jkz4KDT_J2pY4kL5nBcR3S/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "TAKE OFF strateji, partnerlik ve yatırım süreçleri",
+              "T3 GSYF girişim ve yatırım koordinasyonu",
+              "Sponsor, partner ve kurumsal iş birlikleri",
+              "Temsil, konumlandırma ve raporlama"
+            ],
+            "title": "Stratejik İş Geliştirme ve Ortaklıklar"
+          },
+          {
+            "description": "İletişim ve dijital yönetim",
+            "id": "iletisim-ve-dijital",
+            "people": [
+              {
+                "id": "seda-sertturk",
+                "name": "SEDA SERTTÜRK",
+                "title": "UZMAN (U2)",
+                "university": "BOĞAZİÇİ ÜNİVERSİTESİ",
+                "department": "BİYOMEDİKAL MÜHENDİSLİĞİ VE MEDİKAL ELEKTRONİK",
+                "hireDate": "5/2/24",
+                "seniority": "1 yıl 8 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1nYqnQpOZlqpQYJrPiv0UgI8p26yGWShG/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "esra-postaci",
+                "name": "ESRA POSTACI",
+                "title": "UZMAN (U1)",
+                "university": "NİŞANTAŞI ÜNİVERSİTESİ",
+                "department": "YENİ MEDYA VE İLETİŞİM",
+                "hireDate": "2/6/23",
+                "seniority": "2 yıl 11 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1QRF92Mz3F6Rmx_6SNmTqcSRDNYZzo-tS/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "İçerik ve iletişim yönetimi",
+              "Girişim programlarına yönelik dijital iletişim",
+              "Sosyal medya ve marka görünürlüğü",
+              "İçerik, performans ve iletişim takibi"
+            ],
+            "title": "İletişim ve Dijital"
+          }
+        ],
+        "title": "T3 GIRIŞIM MERKEZI KOORDINATÖRLÜĞÜ"
+      },
+      {
+        "coordinator": {
+          "department": "FEN VE MATEMATİK ALANLARI EĞİTİMİ",
+          "name": "MERVE KOÇOĞLU",
+          "title": "KOORDİNATÖR",
+          "university": "BOĞAZİÇİ ÜNİVERSİTESİ",
+          "hireDate": "11/27/17",
+          "seniority": "8 yıl 1 ay",
+          "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/14XIrvSv4uZ8kY8sq1KMv0kmynr0pz4bV/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+        },
+        "deputies": [
+          {
+            "department": "FEN BİLİMLERİ EĞİTMENLİĞİ",
+            "id": "melek-yasar",
+            "name": "MELEK YAŞAR",
+            "responsibilities": [
+              "Operasyonel süreç yönetimi",
+              "Eğitim ve merkez koordinasyonu",
+              "Paydaş ve proje takibi",
+              "Raporlama ve süreç iyileştirme"
+            ],
+            "title": "KOORDİNATÖR YARDIMCISI",
+            "university": "ULUDAĞ ÜNİVERSİTESİ",
+            "hireDate": "11/11/22",
+            "seniority": "3 yıl 2 ay",
+            "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1iOTukZSbHE7Dx-qKF7ypdiSR9aHYNlvE/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+          },
+          {
+            "id": "esra-ocakverdi",
+            "name": "ESRA OCAKVERDİ",
+            "responsibilities": [
+              "Merkez kurulum ve işleyiş takibi",
+              "Eğitim operasyonları yönetimi",
+              "Saha ve protokol koordinasyonu",
+              "Standart ve süreç izleme"
+            ],
+            "title": "KOORDİNATÖR YARDIMCISI",
+            "university": "MARMARA ÜNİVERSİTESİ",
+            "department": "FEN BİLGİSİ ÖĞRETMENLİĞİ",
+            "hireDate": "9/19/22",
+            "seniority": "3 yıl 3 ay",
+            "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1oXk8R5pPz5Jkz4KDT_J2pY4kL5nBcR3S/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+          }
+        ],
+        "description": "Eğitim programları ve araştırma geliştirme",
+        "hasDetailPage": true,
+        "id": "egitim-arge",
+        "parent": "t3-vakfi-koordinatorlukleri",
+        "position": {
+          "x": 930,
+          "y": 850
+        },
+        "responsibilities": [
+          "Eğitim stratejisi ve program yönetimi",
+          "Merkez, akademi ve proje koordinasyonu",
+          "Araştırma ve içerik geliştirme süreçlerinin yönetimi",
+          "Eğitim modelleri ve etki yönetimi"
+        ],
+        "subUnits": [
+          {
+            "description": "Teknoloji eğitim programları, müfredat ve içerik geliştirme",
+            "id": "teknoloji-egitimleri",
+            "people": [
+              {
+                "department": "EĞİTİM YÖNETİMİ (EĞİTİM BİLİMLERİ)",
+                "id": "fatma-reyhan-celik",
+                "name": "FATMA REYHAN ÇELİK",
+                "title": "KIDEMLİ UZMAN",
+                "university": "YILDIZ TEKNİK ÜNİVERSİTESİ",
+                "hireDate": "9/27/23",
+                "seniority": "2 yıl 3 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/12oMlknAs2lli0EpXGKKpT1xLVfjtuoB0/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Teknoloji eğitim programlarının yürütülmesi",
+              "Müfredat ve içerik geliştirme",
+              "Uygulamalı eğitim yönetimi",
+              "Eğitim kalite takibi"
+            ],
+            "title": "TEKNOLOJI EĞITIMLERI"
+          },
+          {
+            "description": "Akademi program yönetimi, eğitici ve içerik koordinasyonu",
+            "id": "t3-akademi",
+            "people": [
+              {
+                "department": "Fen Bilgisi Öğretmenliği",
+                "id": "gokcenur-usta-yazici",
+                "name": "GÖKÇENUR USTA YAZICI",
+                "title": "UZMAN (U2)",
+                "university": "MARMARA ÜNİVERSİTESİ",
+                "hireDate": "12/7/22",
+                "seniority": "3 yıl 1 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1zc8mu8sWHWrugpCLXrUDGyKbBEddBhHM/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Akademi program yönetimi",
+              "Eğitici ve içerik koordinasyonu",
+              "Akademik takvim ve operasyon yönetimi",
+              "Eğitim performans takibi"
+            ],
+            "title": "T3 AKADEMI"
+          },
+          {
+            "description": "Merkez ve lise koordinasyonu, eğitim uygulama ve izleme",
+            "id": "fen-liseleri-il-merkezleri",
+            "people": [
+              {
+                "id": "esra-ocakverdi-merkez",
+                "name": "ESRA OCAKVERDİ",
+                "title": "KIDEMLİ UZMAN",
+                "university": "MARMARA ÜNİVERSİTESİ",
+                "department": "FEN BİLGİSİ ÖĞRETMENLİĞİ",
+                "hireDate": "9/19/22",
+                "seniority": "3 yıl 3 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1oXk8R5pPz5Jkz4KDT_J2pY4kL5nBcR3S/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "department": "FİZİK",
+                "id": "kubra-kosmene",
+                "name": "KÜBRA KÖSMENE",
+                "title": "UZMAN YARDIMCISI",
+                "university": "İSTANBUL ÜNİVERSİTESİ",
+                "hireDate": "4/21/25",
+                "seniority": "0 yıl 8 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1CalS7SCgIdj5gbIKoo8nRQ6eLJBTRYoi/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Merkez ve lise koordinasyonu",
+              "Eğitim uygulama ve izleme",
+              "Saha ve öğrenci takibi",
+              "Geri bildirim ve iyileştirme"
+            ],
+            "title": "FEN LISELERI VE İL MERKEZLERI"
+          },
+          {
+            "description": "Keşif Kampüsü programları, deneyim odaklı eğitim tasarımı",
+            "id": "kesif-kampusu",
+            "people": [
+              {
+                "department": "MATEMATİK BÖLÜMÜ",
+                "id": "zehra-tozal",
+                "name": "ZEHRA TOZAL",
+                "title": "UZMAN (U2)",
+                "university": "İSTANBUL ÜNİVERSİTESİ",
+                "hireDate": "6/12/23",
+                "seniority": "2 yıl 7 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1RuZ366d9lM3pWJ-DHh3F8NcAb59UjAL8/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Keşif Kampüsü programlarının yönetimi",
+              "Deneyim odaklı eğitim tasarımı",
+              "Saha ve etkinlik yönetimi",
+              "Katılım ve etki analizi"
+            ],
+            "title": "KEŞIF KAMPÜSÜ"
+          },
+          {
+            "description": "Bilim Türkiye program yönetimi, merkez ve atölye koordinasyonu",
+            "id": "bilim-turkiye",
+            "people": [
+              {
+                "department": "FEN BİLİMLERİ ÖĞRETMENLİĞİ",
+                "id": "kubra-sari",
+                "name": "KÜBRA SARI",
+                "title": "UZMAN (U2)",
+                "university": "İSTANBUL ÜNİVERSİTESİ",
+                "hireDate": "4/4/23",
+                "seniority": "2 yıl 9 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1aBOGV-bvxV1_EWqBbPx8JQfeHvjlejJG/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "department": "BİLGİSAYAR VE ÖĞRETİM TEKNOLOJİLER ÖĞRETMENİ",
+                "id": "gokhan-caylak",
+                "name": "GÖKHAN ÇAYLAK",
+                "title": "KIDEMLİ UZMAN",
+                "university": "SAKARYA ÜNİVERSİTESİ",
+                "hireDate": "12/12/22",
+                "seniority": "3 yıl 1 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/16v-9hV_rRf0jeZuCHmx1Bb-RFTbIs2_G/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Bilim Türkiye program yönetimi",
+              "Merkez ve atölye koordinasyonu",
+              "Bilimsel içerik ve etkinlikler",
+              "Toplumsal etki ve yaygınlaştırma"
+            ],
+            "title": "BILIM TÜRKIYE"
+          },
+          {
+            "description": "Araştırma ve proje geliştirme, eğitimde yenilikçi model tasarımı",
+            "id": "arge-birimi",
+            "people": [
+              {
+                "department": "FEN BİLGİSİ EĞİTİMİ",
+                "id": "fatma-ruveyda-bas",
+                "name": "FATMA RUVEYDA BAŞ",
+                "title": "UZMAN (U2)",
+                "university": "HACETTEPE ÜNİVERSİTESİ",
+                "hireDate": "5/9/22",
+                "seniority": "3 yıl 8 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1Aa_qbUqJF2n4ADrjjx_b20Ym8oHn41Y6/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "oksana-gulinay",
+                "name": "OKSANA GÜLİNAY",
+                "title": "KIDEMLİ UZMAN",
+                "university": "HACETTEPE ÜNİVERSİTESİ",
+                "department": "EĞİTİM BİLİMLERİ",
+                "hireDate": "5/15/23",
+                "seniority": "2 yıl 7 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1pQk8R5pPz5Jkz4KDT_J2pY4kL5nBcR3S/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Araştırma ve proje geliştirme",
+              "Eğitimde yenilikçi model tasarımı",
+              "Veri, analiz ve içgörü üretimi",
+              "Ulusal ve uluslararası iş birlikleri"
+            ],
+            "title": "AR-GE BIRIMI"
+          }
+        ],
+        "title": "EĞITIM VE AR-GE KOORDINATÖRLÜĞÜ"
+      },
+      {
+        "description": "IT altyapı ve yazılım yönetimi",
+        "hasDetailPage": true,
+        "id": "bilisim-teknolojileri",
+        "parent": "t3-vakfi-koordinatorlukleri",
+        "position": {
+          "x": 1060,
+          "y": 850
+        },
+        "responsibilities": [
+          "IT altyapı yönetimi",
+          "Yazılım geliştirme",
+          "Siber güvenlik",
+          "Teknik destek"
+        ],
+        "subUnits": [
+          {
+            "description": "Yazılım geliştirme ve teknik bakım",
+            "id": "bilisim-teknolojileri-birimi",
+            "people": [
+              {
+                "id": "huseyin-ocak",
+                "name": "HÜSEYİN OCAK",
+                "title": "UZMAN (U2)",
+                "university": "YOZGAT BOZOK ÜNİVERSİTESİ",
+                "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+                "hireDate": "2/1/22",
+                "seniority": "3 yıl 11 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1P-tBaFzhIRL3kbEpai2tD6nt80Q8ccQX/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "hakan-sandikci",
+                "name": "HAKAN SANDIKÇI",
+                "title": "UZMAN YARDIMCISI",
+                "university": "MARMARA ÜNİVERSİTESİ",
+                "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+                "hireDate": "12/23/24",
+                "seniority": "1 yıl 0 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/19u3RsAVV6-WMSFhEMSTH5QvntSQlJ1JX/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "busra-koseoglu-daggez",
+                "name": "BÜŞRA KÖSEOĞLU DAĞGEZ",
+                "title": "UZMAN (U1)",
+                "university": "MARMARA ÜNİVERSİTESİ",
+                "department": "BİLGİSAYAR VE ÖĞRETİM TEKNOLOJİLERİ ÖĞRETMENLİĞİ",
+                "hireDate": "8/14/23",
+                "seniority": "2 yıl 5 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1UoB6JpNIaLjAwarVASULg8GAFbvdLd_p/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "merve-camadan",
+                "name": "MERVE CAMADAN",
+                "title": "UZMAN (U1)",
+                "university": "MARMARA ÜNİVERSİTESİ",
+                "department": "BİLGİSAYAR VE ÖĞRETİM TEKNOLOJİLERİ ÖĞRETMENLİĞİ",
+                "hireDate": "12/18/23",
+                "seniority": "2 yıl 0 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1EfJVB_79wOOyeQrOgV_PTnY8fYYW6vn_/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "furkan-ayri",
+                "name": "FURKAN AYRI",
+                "title": "UZMAN YARDIMCISI",
+                "university": "BİRUNİ ÜNİVERSİTESİ (DEVAM)",
+                "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+                "hireDate": "9/1/25",
+                "seniority": "0 yıl 4 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1mjyG2fv1K6Kg5_ro8IIWfn3QcvTsFKQN/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Yazılım geliştirme ve teknik bakım",
+              "Dijital altyapı ve sistem sürekliliğinin sağlanması",
+              "Proje yönetimi ve teknik koordinasyon",
+              "Güvenlik, sistem ve performans izleme"
+            ],
+            "title": "Bilişim Teknolojileri Birimi"
+          }
+        ],
+        "title": "BILIŞIM TEKNOLOJILERI KOORDINATÖRLÜĞÜ"
+      },
+      {
+        "coordinator": {
+          "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+          "name": "GİZEM KARABACAK",
+          "title": "KOORDİNATÖR",
+          "university": "ABANT İZZET BAYSAL ÜNİVERSİTESİ",
+          "hireDate": "8/26/19",
+          "seniority": "6 yıl 4 ay",
+          "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1ygxlApSZ_VFIqALA1oSzlaDf4vwLJmUJ/edit?usp=sharing&ouid=102371716258983552666&rtpof=true&sd=true"
+        },
+        "deputies": [
+          {
+            "department": "MAKİNA MÜHENDİSLİĞİ",
+            "id": "muhammet-fatih-sahin",
+            "name": "MUHAMMET FATİH ŞAHİN",
+            "responsibilities": [
+              "Yarışma operasyonları ve takibi",
+              "Başvuru, şartname ve değerlendirme süreçleri",
+              "Yarışmacı iletişimi ve destek yönetimi",
+              "Raporlama ve süreç izleme"
+            ],
+            "title": "KOORDİNATÖR YARDIMCISI",
+            "university": "ABDULLAH GÜL ÜNİVERSİTESİ",
+            "hireDate": "2/1/22",
+            "seniority": "3 yıl 11 ay",
+            "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1KOPHQKPlpwp3E3k_Z4HRbSHLlc6Tv4X8/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+          }
+        ],
+        "description": "Teknoloji yarışmaları yönetimi",
+        "hasDetailPage": true,
+        "id": "teknofest-yarismalar",
+        "parent": "t3-vakfi-koordinatorlukleri",
+        "position": {
+          "x": 8000,
+          "y": 810
+        },
+        "responsibilities": [
+          "Yarışma stratejisi ve süreç yönetimi",
+          "Yarışma takvimi ve operasyon planlaması",
+          "Paydaş ve yürütücü kurum koordinasyonu",
+          "Değerlendirme ve final süreç yönetimi"
+        ],
+        "subUnits": [
+          {
+            "description": "Yarışma başvuru, veri takibi ve operasyon süreçleri",
+            "id": "yarismalar-operasyon-birimi",
+            "people": [
+              {
+                "department": "ENDÜSTRİYEL TASARIM MÜHENDİSLİĞİ",
+                "id": "sumeyye-turkoglu",
+                "name": "SÜMEYYE TÜRKOĞLU",
+                "title": "UZMAN (U2)",
+                "university": "GAZİ ÜNİVERSİTESİ",
+                "hireDate": "2/17/22",
+                "seniority": "3 yıl 10 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/13HftApFq_reL7T4TK89LhA3FXjZF__TQ/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "department": "ENDÜSTRİ MÜHENDİSLİĞİ",
+                "id": "emine-aslantepe",
+                "name": "EMİNE ASLANTEPE",
+                "title": "UZMAN (U2)",
+                "university": "BEYKENT ÜNİVERSİTESİ",
+                "hireDate": "10/10/22",
+                "seniority": "3 yıl 3 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1Lw7rcSI1vs-9J58gGA7eEouTjRnCZlsi/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "seyval-celik",
+                "name": "ŞEYVAL ÇELİK",
+                "title": "KIDEMLİ UZMAN",
+                "university": "YILDIZ TEKNİK ÜNİVERSİTESİ",
+                "department": "ENDÜSTRİ MÜHENDİSLİĞİ",
+                "hireDate": "8/1/22",
+                "seniority": "3 yıl 5 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1sSk8R5pPz5Jkz4KDT_J2pY4kL5nBcR3S/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "department": "ENDÜSTRİ MÜHENDİSİ",
+                "id": "elifnur-sahin",
+                "name": "ELİFNUR ŞAHİN",
+                "title": "UZMAN (U1)",
+                "university": "19 MAYIS ÜNİVERSİTESİ",
+                "hireDate": "1/15/24",
+                "seniority": "3 yıl 11 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1X-hqVZe0cqb-jdB46LTi4xTs5_5y6qDS/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "department": "UÇAK MÜHENDİSLİĞİ",
+                "id": "mustafa-bora-ozaydin",
+                "name": "MUSTAFA BORA ÖZAYDIN",
+                "title": "UZMAN (U1)",
+                "university": "ERCİYES ÜNİVERSİTESİ",
+                "hireDate": "1/2/24",
+                "seniority": "2 yıl 0 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1H06FlPwfIXhTh7lpyJAx2LbXUbmBM9_I/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "department": "METALURJİ VE MALZEME MÜHENDİSLİĞİ",
+                "id": "tayyib-ekmel-demet",
+                "name": "TAYYİB EKMEL DEMET",
+                "title": "UZMAN YARDIMCISI",
+                "university": "BİLECİK ŞEY EDEBALİ ÜNİVERSİTESİ",
+                "hireDate": "11/18/24",
+                "seniority": "1 yıl 1 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1Xd6Z4a7TIp8X-0eS_zZEETx6TByA03B5/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "department": "ENDÜSTRİ MÜHENDİSLİĞİ",
+                "id": "ahmet-safa-cetin",
+                "name": "AHMET SAFA ÇETİN",
+                "title": "UZMAN YARDIMCISI",
+                "university": "HACETTEPE ÜNİVERSİTESİ",
+                "hireDate": "4/7/25",
+                "seniority": "0 yıl 9 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1JKP1d4Bv9WrhMCA74p0ndz3Ey_nL-4Ic/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "department": "BİLGİSAYAR MÜHENDİSLİĞİ",
+                "id": "irem-ercel",
+                "name": "İREM ERÇEL",
+                "title": "UZMAN YARDIMCISI",
+                "university": "FATİH SULTAN MEHMET VAKIF ÜNİVERSİTESİ",
+                "hireDate": "9/17/24",
+                "seniority": "1 yıl 3 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1l2ZOy_oYL4H_0qHx7HiCO7Q7kI8UD92T/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Yarışma başvuru ve veri takibi",
+              "Saha, ulaşım ve konaklama operasyonları",
+              "Duyuru, bilgilendirme ve içerik süreçleri",
+              "Final ve ödül süreç desteği"
+            ],
+            "title": "YARIŞMALAR OPERASYON BIRIMI"
+          }
+        ],
+        "title": "TEKNOFEST YARIŞMALAR KOORDINATÖRLÜĞÜ"
+      },
+      {
+        "coordinator": {
+          "department": "FEN BİLGİSİ ÖĞRETMENLİĞİ",
+          "name": "BANU ARAS",
+          "title": "KOORDİNATÖR",
+          "university": "AFYON KOCATEPE",
+          "hireDate": "8/15/22",
+          "seniority": "3 yıl 4 ay",
+          "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1LVksVg3RwpRs7macrOvUktI8L3bUNNPf/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+        },
+        "deputies": [
+          {
+            "department": "OTOMOTİV ÖĞRETMENLİĞİ",
+            "id": "gamze-caliskan",
+            "name": "GAMZE ÇALIŞKAN",
+            "responsibilities": [
+              "Öğrenci ve takım süreçlerinin yönetimi",
+              "Komisyon takibi",
+              "Eğitim dönemi operasyonlarının yürütülmesi",
+              "Süreç iyileştirme çalışmaları"
+            ],
+            "title": "KOORDİNATÖR YARDIMCISI",
+            "university": "GAZİ ÜNİVERSİTESİ",
+            "hireDate": "2/3/25",
+            "seniority": "0 yıl 11 ay",
+            "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1gDL6MbSMMDuUg5QBNTB6xstMgTfb4XhO/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+          },
+          {
+            "department": "Çalışma Ekonomisi ve Endüstri İlişkileri",
+            "id": "oya-zeynep-tufekci",
+            "name": "OYA ZEYNEP TÜFEKÇİ",
+            "responsibilities": [
+              "Medya ve iletişim yönetimi",
+              "DENEYAP iletişim süreçleri",
+              "Saha ve eğitim iletişim koordinasyonu",
+              "Marka görünürlüğü ve içerik takibi"
+            ],
+            "title": "KOORDİNATÖR YARDIMCISI",
+            "university": "İSTANBUL ÜNİVERSİTESİ",
+            "hireDate": "8/15/22",
+            "seniority": "3 yıl 4 ay",
+            "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1j8YrlCWydEWpio1uP4RI0qdjRtJUWFF6/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+          }
+        ],
+        "description": "DENEYAP Teknoloji Atölyeleri yönetimi",
+        "hasDetailPage": true,
+        "id": "deneyap-koordinatorlugu",
+        "parent": "t3-vakfi-koordinatorlukleri",
+        "position": {
+          "x": 1320,
+          "y": 850
+        },
+        "responsibilities": [
+          "DENEYAP Türkiye programının genel yönetimi",
+          "Eğitim, saha ve operasyon süreçlerinin koordinasyonu",
+          "Komisyonlar arası çalışma ve eşgüdümün sağlanması",
+          "Üst yönetim ve icra kurulu raporlaması"
+        ],
+        "subUnits": [
+          {
+            "description": "Eğitim müfredatı, içerik geliştirme ve program planlaması",
+            "id": "egitim-programlari-komisyonu",
+            "people": [
+              {
+                "department": "BİLGİSAYAR VE ÖĞRETİM TEKNOLOJİLER ÖĞRETMENİ",
+                "id": "kevser-yoruk",
+                "name": "KEVSER YÖRÜK",
+                "title": "UZMAN (U2)",
+                "university": "ULUDAĞ ÜNİVERSİTESİ",
+                "hireDate": "4/1/22",
+                "seniority": "3 yıl 9 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1is52OxEwe-5Oazdc_jz_VqWUmBkcVR23/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Eğitim müfredatı ve içerik geliştirme",
+              "Eğitim dönemleri ve program planlaması",
+              "Yaz okulu ve özel eğitim programları",
+              "Eğitim kalite ve çıktı takibi"
+            ],
+            "title": "EĞITIM PROGRAMLARI KOMISYONU"
+          },
+          {
+            "description": "Eğitmen, mentor ve rehberlik süreçlerinin yönetimi",
+            "id": "egitmen-mentor-rehberlik-komisyonu",
+            "people": [
+              {
+                "department": "KİMYA",
+                "id": "kubra-kutbey",
+                "name": "KÜBRA KUTBEY",
+                "title": "UZMAN (U1)",
+                "university": "ULUDAĞ ÜNİVERSİTESİ",
+                "hireDate": "2/1/24",
+                "seniority": "1 yıl 11 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1qo8dL4vv_fnKo089IzhWJoaRjh9iyuPa/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Eğitmen ve mentor süreçlerinin yönetimi",
+              "Bursiyer mentorlük ve rehberlik faaliyetleri",
+              "Makeathon ve gelişim programları",
+              "Geri bildirim ve gelişim analizi"
+            ],
+            "title": "EĞITMEN, MENTOR VE REHBERLIK KOMISYONU"
+          },
+          {
+            "description": "Eğitmen görevlendirme, planlama ve performans değerlendirme",
+            "id": "egitmen-komisyonu",
+            "people": [
+              {
+                "department": "TÜRK DİLİ VE EDEBİYATI",
+                "id": "sumeyra-demir",
+                "name": "SÜMEYRA DEMİR",
+                "title": "KIDEMLİ UZMAN",
+                "university": "PAMUKKALE ÜNİVERSİTESİ",
+                "hireDate": "4/3/23",
+                "seniority": "2 yıl 9 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1BS7A4NnwZHqRnAxP0Jz0k3whv-N72nkV/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "department": "PSİKOLOJİK DANIŞMANLIK VE REHBERLİK",
+                "id": "aysenur-yavuz",
+                "name": "AYSENUR YAVUZ",
+                "title": "UZMAN YARDIMCISI",
+                "university": "İSTANBUL MEDENİYET ÜNİVERSİTESİ",
+                "hireDate": "9/9/24",
+                "seniority": "1 yıl 4 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1yOKHAm-ja5fObUmKMxAK7L0yuMwLYoS2/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Eğitmen görevlendirme ve planlama",
+              "Eğitmen performans değerlendirme",
+              "Zümre ve komisyon koordinasyonu",
+              "Eğitmen iletişim ve operasyon yönetimi"
+            ],
+            "title": "EĞITMEN KOMISYONU"
+          },
+          {
+            "description": "Saha ve atölye ziyaretleri, operasyon izleme ve raporlama",
+            "id": "saha-izleme-komisyonu",
+            "people": [
+              {
+                "department": "SOSYAL HİZMET",
+                "id": "muhammed-enes-kiraz",
+                "name": "MUHAMMED ENES KİRAZ",
+                "title": "UZMAN (U2)",
+                "university": "MANİSA CELAL BAYAR ÜNİVERSİTESİ",
+                "hireDate": "8/21/23",
+                "seniority": "2 yıl 4 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/14k_Fg98OPazSjkP1GdsMQFuuiW5a3DlB/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "department": "ENDÜSTRİ MÜHENDİSLİĞİ",
+                "id": "hulusi-mirac-abali",
+                "name": "HULUSİ MİRAÇ ABALI",
+                "title": "UZMAN YARDIMCISI",
+                "university": "İSTANBUL MEDENİYET ÜNİVERSİTESİ",
+                "hireDate": "11/13/24",
+                "seniority": "1 yıl 2 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1iN6eXwaKNTXT8XDvbS1TBBc6gtVvO2jl/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Saha ve atölye ziyaretleri",
+              "Operasyon izleme ve raporlama",
+              "Lojistik ve satın alma koordinasyonu",
+              "Saha iyileştirme ve standart takibi"
+            ],
+            "title": "SAHA İZLEME KOMISYONU"
+          },
+          {
+            "description": "Takımlar program operasyonu, saha uygulamaları ve etkinlik operasyonları",
+            "id": "takimlar-komisyonu",
+            "people": [
+              {
+                "id": "hulusi-mirac-abali-takimlar",
+                "name": "HULUSİ MİRAÇ ABALI",
+                "title": "UZMAN YARDIMCISI",
+                "university": "İSTANBUL MEDENİYET ÜNİVERSİTESİ",
+                "department": "ENDÜSTRİ MÜHENDİSLİĞİ",
+                "hireDate": "11/13/24",
+                "seniority": "1 yıl 2 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1iN6eXwaKNTXT8XDvbS1TBBc6gtVvO2jl/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Takımlar program operasyonu",
+              "Saha uygulamaları ve destek süreçleri",
+              "Etkinlik ve kamp operasyonları",
+              "Takım bazlı veri ve süreç takibi"
+            ],
+            "title": "TAKIMLAR KOMISYONU"
+          },
+          {
+            "description": "Öğrenci seçme, yerleştirme ve süreç takibi",
+            "id": "ogrenci-komisyonu",
+            "people": [
+              {
+                "department": "BİLGİSAYAR ÖĞRETMENLİĞİ",
+                "id": "yusuf-sakar",
+                "name": "YUSUF SAKAR",
+                "title": "UZMAN YARDIMCISI",
+                "university": "BURSA CUMHURİYET ANADOLU LİSESİ",
+                "hireDate": "12/11/23",
+                "seniority": "2 yıl 1 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/18-41jEyY1oriTY9RHNhqiDoaHB27XQeq/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Öğrenci seçme ve yerleştirme süreçleri",
+              "T3 OBS kayıt ve güncelleme işlemleri",
+              "Devamsızlık ve nakil yönetimi",
+              "Öğrenci süreç takibi ve koordinasyonu"
+            ],
+            "title": "ÖĞRENCI KOMISYONU"
+          }
+        ],
+        "title": "DENEYAP KOORDINATÖRLÜĞÜ"
+      },
+      {
+        "coordinator": {
+          "department": "YÜKSEK LİSANS:EĞİTİM BİLİMLERİ - FEN EĞİTİMİ\r\nDOKTORA: STEM",
+          "name": "MEHMET BURAK AYGEN",
+          "title": "KIDEMLİ UZMAN / PROJE SORUMLUSU",
+          "university": "FIRAT ÜNİVERSİTESİ",
+          "hireDate": "2/7/22",
+          "seniority": "3 yıl 11 ay",
+          "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1mAbiDGe8rvb4F5unU_eJBGcIm49QBtMR/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+        },
+        "description": "DENEYAP Kart üretim ve dağıtım",
+        "hasDetailPage": true,
+        "id": "deneyap-kart",
+        "parent": "t3-vakfi-koordinatorlukleri",
+        "position": {
+          "x": 1450,
+          "y": 850
+        },
+        "responsibilities": [
+          "Proje genel koordinasyonu",
+          "Stratejik planlama ve takip",
+          "Ekip ve operasyon yönetimi",
+          "Üst yönetim ve paydaş iletişimi"
+        ],
+        "subUnits": [
+          {
+            "description": "Ürün ve teknik geliştirme süreçleri",
+            "id": "urun-ve-teknik-gelistirme",
+            "people": [
+              {
+                "id": "mehmet-akif-erdem",
+                "name": "MEHMET AKİF ERDEM",
+                "title": "UZMAN YARDIMCISI",
+                "university": "FATİH SULTAN MEHMET VAKIF ÜNİVERSİTESİ",
+                "department": "ELEKTRİK ELEKTRONİK MÜHENDİSLİĞİ",
+                "hireDate": "8/13/25",
+                "seniority": "0 yıl 5 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1Cx72GS1eKdugC8Vpj2Xp9NX1bfj-Cw2W/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "nazmi-aras",
+                "name": "NAZMİ ARAS",
+                "title": "UZMAN YARDIMCISI",
+                "university": "KARADENİZ TEKNİK ÜNİVERSİTESİ",
+                "department": "ELEKTRİK - ELEKTRONİK MÜHENDİSLİĞİ",
+                "hireDate": "12/16/24",
+                "seniority": "1 yıl 0 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/10Mg3oLuNDXmPXmPmobKrK_fumIEA665s/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Gömülü yazılım ve IDE süreçleri",
+              "Kart ve kit geliştirme",
+              "Ar-Ge ve test süreçleri",
+              "Teknik dokümantasyon ve sürüm yönetimi"
+            ],
+            "title": "Ürün ve Teknik Geliştirme"
+          },
+          {
+            "description": "Ürün operasyonları ve paydaş yönetimi",
+            "id": "urun-operasyonlari-ve-paydas-yonetimi",
+            "people": [
+              {
+                "id": "bayram-er",
+                "name": "BAYRAM ER",
+                "title": "UZMAN YARDIMCISI",
+                "university": "AÇIKÖĞRETİM LİSESİ",
+                "department": "ELEKTRİK-ELEKTRONİK MÜHENDİSLİĞİ",
+                "hireDate": "8/14/23",
+                "seniority": "2 yıl 5 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1lqBJxSuQO0VHBqmsTEPoHKx4FWEiJKQ0/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "gamze-tuzane",
+                "name": "GAMZE TUZANE",
+                "title": "UZMAN (U1)",
+                "university": "NİĞDE ÖMER HALİSDEMİR ÜNİVERSİTESİ",
+                "department": "MEKATRONİK MÜHENDİSLİĞİ",
+                "hireDate": "8/23/23",
+                "seniority": "2 yıl 4 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1YBSP0knMHkAE-SY_kFnLpVkvEp-bJHnE/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Eğitim ve akademi yönetimi",
+              "Teknik destek ve saha operasyonları",
+              "Etkinlik ve organizasyon süreçleri",
+              "Dijital iletişim ve paydaş yönetimi"
+            ],
+            "title": "Ürün Operasyonları ve Paydaş Yönetimi"
+          }
+        ],
+        "title": "DENEYAP KART BIRIMI"
+      },
+      {
+        "description": "Teknofest etkinlik ulaşım lojistiği",
+        "id": "teknofest-ulasim",
+        "parent": "teknofest-koordinatorlukleri",
+        "position": {
+          "x": 1000,
+          "y": 850
+        },
+        "responsibilities": [
+          "Ulaşım planlaması",
+          "Araç koordinasyonu",
+          "Katılımcı transferleri",
+          "Lojistik yönetimi"
+        ],
+        "title": "TEKNOFEST ULAŞIM KOORDINATÖRLÜĞÜ"
+      },
+      {
+        "coordinator": {
+          "name": "BÜŞRA ÇİFTÇİOĞLU",
+          "title": "KOORDİNATÖR",
+          "university": "SAMSUN ONDOKUZ MAYIS ÜNİVERSİTESİ",
+          "department": "Bilgisayar ve Öğretim Teknolojileri Eğitimi",
+          "hireDate": "8/15/22",
+          "seniority": "3 yıl 4 ay",
+          "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1pmXZk58HI42xUf6_F_3PECCTbVaT-T6C/edit?usp=sharing&ouid=102371716258983552666&rtpof=true&sd=true"
+        },
+        "description": "Pazarlama ve sponsorluk yönetimi",
+        "hasDetailPage": true,
+        "id": "teknofest-satis-pazarlama",
+        "parent": "teknofest-koordinatorlukleri",
+        "position": {
+          "x": 1070,
+          "y": 850
+        },
+        "responsibilities": [
+          "Ticari süreç ve satış stratejisi yönetimi",
+          "Katılımcı ve foodcourt yönetimi",
+          "Sözleşme, onay ve evrak süreçleri",
+          "Yemek operasyonu ve gelir takibi"
+        ],
+        "subUnits": [
+          {
+            "description": "Katılımcı evrak, foodcourt yönetimi ve yemek operasyonları",
+            "id": "satis-pazarlama-operasyon-birimi",
+            "people": [
+              {
+                "department": "KUYUMCULUK VE TAKI TASARIMI",
+                "id": "tugce-alemdar",
+                "name": "TUĞÇE ALEMDAR",
+                "title": "UZMAN YARDIMCISI",
+                "university": "İSTANBUL AYDIN ÜNİVERSİTESİ",
+                "hireDate": "2/27/24",
+                "seniority": "1 yıl 10 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1w-CNuA4UvcH8GogEuF9dh19uQOsD421C/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Katılımcı evrak ve onay takibi",
+              "Foodcourt menü ve içerik yönetimi",
+              "Yemek sipariş ve operasyon süreçleri",
+              "Raporlama ve süreç iyileştirme"
+            ],
+            "title": "SATIŞ VE PAZARLAMA OPERASYON BIRIMI"
+          }
+        ],
+        "title": "TEKNOFEST SATIŞ VE PAZARLAMA KOORDINATÖRLÜĞÜ"
+      },
+      {
+        "coordinator": {
+          "department": "FEN BİLGİSİ",
+          "name": "ABDÜLKADİR BAYGÜL",
+          "title": "KOORDİNATÖR",
+          "university": "SİVAS CUMHURİYET ÜNİVERSİTESİ",
+          "hireDate": "3.04.2023",
+          "seniority": "2 YIL 9 AY",
+          "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1dv3RdE4XEqupE26uX8BzI0lHKI5r-qzc/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+        },
+        "description": "Fuar alanı ve sergi yönetimi",
+        "hasDetailPage": true,
+        "id": "teknofest-fuar",
+        "parent": "teknofest-koordinatorlukleri",
+        "position": {
+          "x": 1140,
+          "y": 850
+        },
+        "responsibilities": [
+          "Fuar ve festival alan planlaması",
+          "Stant ve teknik altyapı koordinasyonu",
+          "Paydaş ve tedarikçi yönetimi",
+          "Sivas il faaliyetleri koordinasyonu"
+        ],
+        "subUnits": [
+          {
+            "description": "Fuar kurulum, saha operasyonları ve alan işletimi",
+            "id": "fuar-operasyon-birimi",
+            "people": [
+              {
+                "department": "DİŞ PROTEZ TEKNOLOJİSİ",
+                "id": "mustafa-findikci",
+                "name": "MUSTAFA FINDIKCI",
+                "title": "UZMAN (U2)",
+                "university": "BEYKENT ÜNİVERSİTESİ",
+                "hireDate": "8/22/22",
+                "seniority": "3 yıl 4 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1JIkjf4gE-LaLopfd5pvlqYOm1BdoP6t5/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "department": "TIBBİ GÖRÜNTÜLEME TEKNİKLERİ",
+                "id": "onur-durus",
+                "name": "ONUR DURUŞ",
+                "title": "UZMAN (U2)",
+                "university": "AREL ÜNİVERSİTESİ",
+                "hireDate": "8/20/24",
+                "seniority": "1 yıl 4 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1sb9r05tLJfLye9hmppLFXZNM06R8zLtg/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Fuar kurulum ve saha operasyonları",
+              "Temizlik, İSG ve lojistik süreçlerin yönetimi",
+              "Alan işletim ve söküm takibi",
+              "Operasyonel raporlama ve kriz yönetimi"
+            ],
+            "title": "FUAR OPERASYON BIRIMI"
+          }
+        ],
+        "title": "TEKNOFEST FUAR KOORDINATÖRLÜĞÜ"
+      },
+      {
+        "coordinator": {
+          "department": "MAKİNA MÜHENDİSLİĞİ",
+          "name": "NURKAN KARABULUT",
+          "title": "KOORDİNATÖR",
+          "university": "DÜZCE ÜNİVERSİTESİ",
+          "hireDate": "9/1/22",
+          "seniority": "3 yıl 4 ay",
+          "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/15fnOaNxE-yOVK-h-RKnkp3FlYwN8t5i-/edit?usp=sharing&ouid=102371716258983552666&rtpof=true&sd=true"
+        },
+        "description": "Etkinlik operasyonları yönetimi",
+        "hasDetailPage": true,
+        "id": "teknofest-operasyon",
+        "parent": "teknofest-koordinatorlukleri",
+        "position": {
+          "x": 1280,
+          "y": 850
+        },
+        "responsibilities": [
+          "Operasyon stratejisi ve alan planlaması",
+          "Teknik ve lojistik operasyon yönetimi",
+          "Tedarikçi ve saha ekipleri koordinasyonu",
+          "Kriz ve acil durum yönetimi"
+        ],
+        "subUnits": [
+          {
+            "description": "Güvenlik, bariyer operasyonları ve saha düzeni",
+            "id": "operasyon-birimi-tf",
+            "people": [
+              {
+                "department": "YOK",
+                "id": "ceyhun-kilinc",
+                "name": "CEYHUN KILINÇ",
+                "title": "0",
+                "university": "YOK",
+                "hireDate": "5/1/17",
+                "seniority": "8 yıl 8 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1KRd56MK-o0-lBhiAVgAVFVtNv31VxESi/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "id-1768320547627-1-o83ymkw08",
+                "name": "YUNUS ÇİFTÇİOĞLU",
+                "university": "SAKARYA ÜNİVERSİTESİ",
+                "department": "İNŞAAT MÜHENDİSLİĞİ",
+                "title": "KOORDİNATÖR YARDIMCISI",
+                "hireDate": "5/9/22",
+                "seniority": "3 yıl 8 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1LMH8b8QZlRr-eB3xws7XWh2K4S2L60dt/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Güvenlik ve bariyer operasyonları",
+              "Çadır ve uçak alan yerleşimi",
+              "Saha düzeni ve teknik standart takibi",
+              "Günlük operasyon ve saha raporlama"
+            ],
+            "title": "OPERASYON BIRIMI"
+          }
+        ],
+        "title": "TEKNOFEST OPERASYON KOORDINATÖRLÜĞÜ"
+      },
+      {
+        "coordinator": {
+          "department": "MALİYE",
+          "name": "MUSTAFA TOY",
+          "title": "KOORDİNATÖR",
+          "university": "AYDIN ADNAN MENDERES ÜNİVERSİTESİ",
+          "hireDate": "1/27/20",
+          "seniority": "7 yıl 11 ay",
+          "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1uq68YECZcV9f-oMiz7g4px26jWu6LfUi/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+        },
+        "description": "İdari işler ve genel hizmetler",
+        "hasDetailPage": true,
+        "id": "idari-isler",
+        "parent": "t3-teknofest-koordinatorlukleri",
+        "position": {
+          "x": 720,
+          "y": 850
+        },
+        "responsibilities": [
+          "İdari operasyon stratejisi ve yönetimi",
+          "Tesis, hizmet ve destek süreçlerinin koordinasyonu",
+          "Kaynak ve hizmet planlaması",
+          "Operasyonel süreç kontrolü"
+        ],
+        "subUnits": [
+          {
+            "description": "Atölye ve teknik destek operasyonları",
+            "id": "atolye-ve-teknik-destek",
+            "people": [
+              {
+                "id": "nihat-kagit",
+                "name": "NİHAT KAĞIT",
+                "title": "BAŞ DESTEK GÖREVLİSİ",
+                "university": "YOK",
+                "department": "YOK",
+                "hireDate": "4/11/23",
+                "seniority": "2 yıl 9 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1fqIIj2Jg3r4HaUeS9cCQ0cMdC1n2dQzZ/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "yusuf-kirik",
+                "name": "YUSUF KİRİK",
+                "title": "KIDEMLİ DESTEK GÖREVLİSİ",
+                "university": "KARTAL ŞEHİT ÖĞRETMEN HÜSREYİN AĞIRMAN MESLEK LİSESİ",
+                "department": "ELEKTRONİK",
+                "hireDate": "3/21/22",
+                "seniority": "3 yıl 9 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1ZH-w_YDKqnKjyixozTPBZl_gJYbFCOBl/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "abdulkadir-ayar",
+                "name": "ABDÜLKADİR AYAR",
+                "title": "DENEYAP SORUMLUSU",
+                "university": "KARABÜK ÜNİVERSİTESİ",
+                "department": "ULAŞTIRMA MÜHENDİSLİĞİ",
+                "hireDate": "9/1/23",
+                "seniority": "2 yıl 4 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1FdbjI7IehZ_sKPYVqJGxO4v0GPOzeDES/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "muhammet-karagol",
+                "name": "MUHAMMET KARAGÖL",
+                "title": "DENEYAP SORUMLUSU",
+                "university": "GAZİOSMANPAŞA ÜNİVERSİTESİ",
+                "department": "İŞLETME",
+                "hireDate": "2/26/24",
+                "seniority": "1 yıl 10 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1Wcs1CFCPHQdj1DYd_ZpadAc3RSP1kZfs/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "omur-sayili",
+                "name": "ÖMÜR SAYILI",
+                "title": "DENEYAP SORUMLUSU",
+                "university": "ERCİYES ÜNİVERSİTESİ",
+                "department": "ASTONOMİ ve UZAY BİLİMLERİ",
+                "hireDate": "8/15/22",
+                "seniority": "3 yıl 4 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1M_SZO7iEwi1sKgi3j66CGuoVjyOjSqs5/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "onur-kucukdogan",
+                "name": "ONUR KÜÇÜKDOĞAN",
+                "title": "KIDEMLİ UZMAN",
+                "university": "GEBZE TEKNİK ÜNİVERSİTESİ",
+                "department": "ULUSLARARASI İLİŞKİLER",
+                "hireDate": "9/30/24",
+                "seniority": "1 yıl 3 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1tSk8R5pPz5Jkz4KDT_J2pY4kL5nBcR3S/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Altyapı sürekliliği",
+              "Teknik bakım ve onarım",
+              "Fiziksel alan yönetimi",
+              "Operasyonel hazırlık ve destek"
+            ],
+            "title": "Atölye ve Teknik Destek"
+          },
+          {
+            "description": "Tedarik ve lojistik operasyonları",
+            "id": "tedarik-ve-lojistik-operasyonlari",
+            "people": [
+              {
+                "id": "mustafa-yildiz",
+                "name": "MUSTAFA YILDIZ",
+                "title": "BAŞ DESTEK GÖREVLİSİ",
+                "university": "ANADOLU ÜNİVERSİTESİ",
+                "department": "MUHASEBE VE VERGİ UYGULAMALARI",
+                "hireDate": "7/18/22",
+                "seniority": "3 yıl 5 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1EpF0p1Z9cPmHX99dP2MjNb_FY451Uuzn/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "soner-yeniay",
+                "name": "SONER YENİAY",
+                "title": "BAŞ DESTEK GÖREVLİSİ",
+                "university": "YOK",
+                "department": "YOK",
+                "hireDate": "2/1/22",
+                "seniority": "3 yıl 11 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1tUi1d8O5jsH23O3E3YwcbmN0jfmEIE-T/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "eyup-akcakaya",
+                "name": "EYÜP AKÇAKAYA",
+                "title": "DESTEK GÖREVLİSİ (DG2)",
+                "university": "AÇIK ÖĞRETİM",
+                "department": "YOK",
+                "hireDate": "3/9/22",
+                "seniority": "3 yıl 10 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1ASD4DgOfqymuAkdC5D2V8SFxuk5nhy5L/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "omer-ercel",
+                "name": "ÖMER ERÇEL",
+                "title": "DESTEK GÖREVLİSİ (DG1)",
+                "university": "AÇIK ÖĞRETİM",
+                "department": "YOK",
+                "hireDate": "4/3/23",
+                "seniority": "2 yıl 9 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1u8uW9kj4fsi0Ul578loOYJ3Tgqeg8xlW/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "yakup-kara",
+                "name": "YAKUP KARA",
+                "title": "KIDEMLİ DESTEK GÖREVLİSİ",
+                "university": "İNÖNÜ ENDÜSTRİ MESLEK LİSESİ",
+                "department": "YOK",
+                "hireDate": "10/24/22",
+                "seniority": "3 yıl 2 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1P_RRu0jqmFD0g9P9ByfDw9RJcKAspj6I/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Hizmet alımı ve tedarik süreçleri",
+              "Depo ve envanter yönetimi",
+              "Transfer ve lojistik operasyonları",
+              "Mağaza ve stok takibi"
+            ],
+            "title": "Tedarik ve Lojistik Operasyonları"
+          },
+          {
+            "description": "Temizlik operasyonları",
+            "id": "temizlik-operasyonlari",
+            "people": [
+              {
+                "id": "rukiye-hortum",
+                "name": "RUKİYE HORTUM",
+                "title": "KIDEMLİ DESTEK GÖREVLİSİ",
+                "university": "AÇIK ÖĞRETİM ORTAOKUL",
+                "department": "YOK",
+                "hireDate": "5/9/22",
+                "seniority": "3 yıl 8 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/10jsJrwb9rr_6VBjedHLbHuDF_TIijoaf/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "fatma-emeksiz",
+                "name": "FATMA EMEKSİZ",
+                "title": "KIDEMLİ DESTEK GÖREVLİSİ",
+                "university": "AÇIKÖĞRETİM LİSE",
+                "department": "YOK",
+                "hireDate": "6/5/23",
+                "seniority": "2 yıl 7 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1A46DY7jsomUHg3jjI5PiqjN-VmTAHw-j/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "dondu-over",
+                "name": "DÖNDÜ ÖVER",
+                "title": "KIDEMLİ DESTEK GÖREVLİSİ",
+                "university": "YOK",
+                "department": "YOK",
+                "hireDate": "6/24/24",
+                "seniority": "1 yıl 6 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1-6yA8-0UxscidXZ2mVhm4Q5k5tT0Jok_/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "aysun-kul",
+                "name": "AYSUN KUL",
+                "title": "İDARİ İŞLER DESTEK PERSONELİ",
+                "university": "YOK",
+                "department": "YOK",
+                "hireDate": "6/23/25",
+                "seniority": "0 yıl 6 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/17162PWyL0BznkQWyZgKYPzCMkwLRBJrg/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "esma-sarapcioglu",
+                "name": "ESMA ŞARAPÇIOĞLU",
+                "title": "KIDEMLİ DESTEK GÖREVLİSİ",
+                "hireDate": "8/26/24",
+                "seniority": "1 yıl 4 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1S8IaiqpoxprhAjoDX_rPlUtv8QtVB6GF/edit?gid=2005096457#gid=2005096457"
+              },
+              {
+                "id": "kezban-er",
+                "name": "KEZBAN ER",
+                "title": "KIDEMLİ DESTEK GÖREVLİSİ",
+                "university": "ATAŞEHİR HALK EĞİTİM MERKEZİ",
+                "department": "YOK",
+                "hireDate": "10/16/23",
+                "seniority": "2 yıl 2 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1SIWTYY2-YlCrcVsNLuStGcGjB0lfiEnH/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "havva-yavuz",
+                "name": "HAVVA YAVUZ",
+                "title": "KIDEMLİ DESTEK GÖREVLİSİ",
+                "university": "AÇIK ÖĞRETİM LİSESİ",
+                "department": "YOK",
+                "hireDate": "7/12/17",
+                "seniority": "8 yıl 6 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1iGoUddfNwX3cAcjB4pkHhPDqJB-aH7fA/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "erol-orcan",
+                "name": "EROL ORCAN",
+                "title": "KIDEMLİ DESTEK GÖREVLİSİ",
+                "university": "YAHYA KEMAL BEYATLI İLKÖĞRETİM OKULU",
+                "department": "YOK",
+                "hireDate": "11/4/24",
+                "seniority": "1 yıl 2 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1Px6w5AOmSeSjyDQ9bnMDZ2J0YnBDuxzj/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Temizlik ve hizmet operasyonları",
+              "Hijyen ve mekân düzeni",
+              "Günlük temizlik ve bakım takibi",
+              "Ortak alan hizmetleri"
+            ],
+            "title": "Temizlik Operasyonları"
+          },
+          {
+            "description": "Çağrı merkezi ve sekreterya birimi",
+            "id": "cagri-merkezi-ve-sekreterya-birimi",
+            "people": [
+              {
+                "id": "hilal-celik",
+                "name": "HİLAL ÇELİK",
+                "title": "KIDEMLİ DESTEK GÖREVLİSİ",
+                "university": "SOSYAL BİLİMLERİ LİSESİ",
+                "department": "YOK",
+                "hireDate": "2/17/21",
+                "seniority": "4 yıl 10 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/15573IxSl6g3YDT1PyzAFEwDTNzEidoR9/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "osman-ozdemir",
+                "name": "OSMAN ÖZDEMİR",
+                "title": "DESTEK GÖREVLİSİ (DG1)",
+                "university": "AÇIKÖĞRETİM LİSE",
+                "department": "YOK",
+                "hireDate": "4/3/23",
+                "seniority": "2 yıl 9 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1bYMgPNnqG9MyaHOekSbkj5CWmCpDammD/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "busra-akbas",
+                "name": "BÜŞRA AKBAŞ",
+                "title": "DESTEK GÖREVLİSİ (DG1)",
+                "university": "ATATÜRK ÜNİVERSİTESİ AÇIKÖĞRETİM FAKÜLTESİ",
+                "department": "SİVİL HAVA ULAŞTIRMA İŞLETMECİLİĞİ",
+                "hireDate": "1/17/23",
+                "seniority": "4 yıl 11 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1uSk8R5pPz5Jkz4KDT_J2pY4kL5nBcR3S/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "id": "bahar-kilic",
+                "name": "BAHAR KILIÇ",
+                "title": "KIDEMLİ UZMAN",
+                "university": "ORDU ÜNİVERSİTESİ",
+                "department": "KAMU YÖNETİMİ",
+                "hireDate": "7/17/17",
+                "seniority": "8 yıl 5 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1kYjdWKGElHFem7k-A6kzmIpGp994esj8/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Çağrı merkezi operasyonları",
+              "Sekreterya ve resepsiyon hizmetleri",
+              "Bilgi akışı ve yönlendirme",
+              "Kurumsal iletişim desteği"
+            ],
+            "title": "Çağrı Merkezi ve Sekreterya Birimi"
+          }
+        ],
+        "title": "İDARI İŞLER KOORDINATÖRLÜĞÜ"
+      },
+      {
+        "coordinator": {
+          "department": "ASTRONOMİ VE UZAY BİLİMLERİ",
+          "name": "BÜŞRA COŞKUN",
+          "title": "KOORDİNATÖR",
+          "university": "İSTANBUL ÜNİVERSİTESİ",
+          "hireDate": "2/4/20",
+          "seniority": "5 yıl 11 ay",
+          "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1Ebwo-sIBPZISxM9PwZlM3SVc1lodZ7rc/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+        },
+        "deputies": [
+          {
+            "department": "SOSYOLOJİ",
+            "id": "meryem-hamidi",
+            "name": "MERYEM HAMİDİ",
+            "responsibilities": [
+              "Operasyonel süreç takibi",
+              "Birimler arası koordinasyon",
+              "Proje ve kaynak yönetimi",
+              "Raporlama ve süreç iyileştirme"
+            ],
+            "title": "KOORDİNATÖR YARDIMCISI",
+            "university": "MARMARA ÜNİVERSİTESİ",
+            "hireDate": "6/7/21",
+            "seniority": "4 yıl 7 ay",
+            "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/17RzTEC9ktrH3ND0nUYaVUDaep5jTd7xI/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+          },
+          {
+            "department": "FEN BİLGİSİ ÖĞRETMENLİĞİ",
+            "id": "busra-takalak",
+            "name": "BÜŞRA TAKALAK",
+            "responsibilities": [
+              "Operasyonel süreç takibi",
+              "Birimler arası koordinasyon",
+              "Proje ve kaynak yönetimi",
+              "Raporlama ve süreç iyileştirme"
+            ],
+            "title": "KOORDİNATÖR YARDIMCISI",
+            "university": "BOĞAZİÇİ ÜNİVERSİTESİ",
+            "hireDate": "6/7/21",
+            "seniority": "4 yıl 7 ay",
+            "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1Ec21TZHxyxVblkqzkMUknBK7moRNx-ET/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+          }
+        ],
+        "description": "Kurumsal iletişim ve halkla ilişkiler",
+        "hasDetailPage": true,
+        "id": "kurumsal-iletisim",
+        "parent": "t3-teknofest-koordinatorlukleri",
+        "position": {
+          "x": 880,
+          "y": 850
+        },
+        "responsibilities": [
+          "İletişim stratejisi yönetimi",
+          "Marka ve kurumsal kimlik yönetimi",
+          "Ekip ve süreç koordinasyonu",
+          "Medya ve kriz iletişimi"
+        ],
+        "subUnits": [
+          {
+            "id": "iletisim-birimi",
+            "people": [
+              {
+                "department": "SİYASET BİLİMİ VE ULUSLARARASI İLİŞKİLER (İNGİLİZCE)",
+                "id": "zahide-sara-yilmaz",
+                "name": "ZAHİDE SARA YILMAZ",
+                "title": "UZMAN (U1)",
+                "university": "ÜSKÜDAR ÜNİVERSİTESİ",
+                "hireDate": "10/16/23",
+                "seniority": "2 yıl 2 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1lSVIZqNnG8JIPhHSIc4-pSR3hffFNw4J/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "department": "SOSYOLOJİ",
+                "id": "dilara-findikci",
+                "name": "DİLARA FINDIKCI",
+                "title": "UZMAN (U1)",
+                "university": "ÜSKÜDAR ÜNİVERSİTESİ",
+                "hireDate": "9/19/23",
+                "seniority": "2 yıl 3 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1gYagBHJXh8IMSeqOQ5f5k3xEd0SNRVJj/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "department": "MÜTERCİM TERCÜMANLIK İNGİLİZCE",
+                "id": "tarkan-murat-korkmaz",
+                "name": "TARKAN MURAT KORKMAZ",
+                "title": "UZMAN (U2)",
+                "university": "BEYKENT ÜNİVERSİTESİ",
+                "hireDate": "8/2/21",
+                "seniority": "4 yıl 5 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1wDl_m2hdWmh0cR2uvSQLE1lLD_ai30wZ/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "İç ve dış iletişim yönetimi",
+              "Paydaş iletişimi",
+              "Dijital ve etkinlik iletişimi",
+              "İletişim standartlarının uygulanması"
+            ],
+            "title": "İLETIŞIM"
+          },
+          {
+            "id": "editor-birimi",
+            "people": [
+              {
+                "department": "TÜRK DİLİ VE EDEBİYATI",
+                "id": "zeynep-hilal-demirci",
+                "name": "ZEYNEP HİLAL DEMİRCİ",
+                "title": "UZMAN YARDIMCISI",
+                "university": "GÜNGÖREN İTO KIZ ANADOLU İMAM HATİP LİSESİ",
+                "hireDate": "2/19/24",
+                "seniority": "1 yıl 10 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1dwrmxTDgaN6s3p5-Np2DOSPD5_zVeE0w/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "İçerik yönetimi",
+              "Editoryal kontrol",
+              "Resmi metin ve yayınlar",
+              "İçerik kalite standartlarının sağlanması"
+            ],
+            "title": "EDITÖR"
+          },
+          {
+            "id": "tasarim-birimi",
+            "people": [
+              {
+                "department": "HALKLA İLİŞKİLER VE TANITIM",
+                "id": "nedim-furkan-gonenc",
+                "name": "NEDİM FURKAN GÖNENÇ",
+                "title": "KIDEMLİ UZMAN / GRAFİK TASARIMCI",
+                "university": "İSTANBUL ÜNİVERSİTESİ",
+                "hireDate": "3/11/24",
+                "seniority": "1 yıl 10 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1Tx9AgrU5-PGXHPz4LX4dqvpx5Clx_VyU/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Görsel tasarım yönetimi",
+              "Kurumsal kimlik uygulamaları",
+              "Dijital ve basılı tasarımlar",
+              "Marka bütünlüğünün korunması"
+            ],
+            "title": "TASARIM"
+          },
+          {
+            "id": "sosyal-medya-birimi",
+            "people": [
+              {
+                "department": "SİYASET BİLİMİ VE KAMU YÖNETİMİ",
+                "id": "ismet-selim-sirkeci",
+                "name": "İSMET SELİM SİRKECİ",
+                "title": "KIDEMLİ UZMAN",
+                "university": "BEYKENT ÜNİVERSİTESİ",
+                "hireDate": "12/23/24",
+                "seniority": "1 yıl 0 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/11SsPYk-Efa2Vi3ybKVLmiTfkCEtEm3Xs/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Sosyal medya içerik yönetimi",
+              "Paylaşım ve onay süreçleri",
+              "Canlı yayın ve görsel içerik üretimi",
+              "Etkileşim ve performans analizi"
+            ],
+            "title": "SOSYAL MEDYA"
+          },
+          {
+            "id": "basin-birimi",
+            "people": [
+              {
+                "department": "GAZETECİLİK",
+                "id": "enes-samil-gonenc",
+                "name": "ENES ŞAMİL GÖNENÇ",
+                "title": "UZMAN (U2)",
+                "university": "AKDENİZ ÜNİVERSİTESİ",
+                "hireDate": "8/19/24",
+                "seniority": "1 yıl 4 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1aUW4gGh7wZqckCnok8hEGfDqJ8EuUR4Z/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Basın ve medya ilişkileri",
+              "Basın içerikleri üretimi",
+              "PR ve ajans yönetimi",
+              "Kriz ve gündem takibi"
+            ],
+            "title": "BASIN"
+          },
+          {
+            "id": "web-siteleri-birimi",
+            "people": [
+              {
+                "department": "YENİ MEDYA VE İLETİŞİM",
+                "id": "rumeysa-ersoz",
+                "name": "RÜMEYSA ERSÖZ",
+                "title": "KIDEMLİ UZMAN",
+                "university": "İSTANBUL MEDİPOL ÜNİVERSİTESİ",
+                "hireDate": "2/13/23",
+                "seniority": "2 yıl 11 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1t8nEKr4XfKnCAWplxKksV323kKJ2RYKk/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              },
+              {
+                "department": "ASTRONOMİ VE ASTROFİZİK BÖLÜMÜ",
+                "id": "necip-karaman",
+                "name": "NECİP KARAMAN",
+                "title": "UZMAN (U2)",
+                "university": "ATATÜRK ÜNİVERSİTESİ",
+                "hireDate": "2/1/24",
+                "seniority": "1 yıl 11 ay",
+                "jobDescriptionLink": "https://docs.google.com/spreadsheets/d/1Uka4txXR8M0EmIvO_PTJymfzs68wjDv_/edit?usp=sharing&ouid=113355116848335080907&rtpof=true&sd=true"
+              }
+            ],
+            "responsibilities": [
+              "Web ve dijital içerik yönetimi",
+              "İçerik güncelleme",
+              "Dijital yayın takibi",
+              "Kullanıcı deneyimi yönetimi"
+            ],
+            "title": "WEB SITELERI"
+          }
+        ],
+        "title": "KURUMSAL İLETIŞIM KOORDINATÖRLÜĞÜ"
+      },
+      {
+        "id": "kure-koordinatorlugu",
+        "title": "KÜRE KOORDINATÖRLÜĞÜ",
+        "description": "İçerik üretimi, redaksiyon ve yayın standartları yönetimi",
+        "responsibilities": [
+          "İçerik üretimi ve redaksiyon",
+          "Bilgi doğrulama ve kaynak denetimi",
+          "Yapay zeka içerik kontrolü",
+          "SEO ve yayın standartlarının uygulanması"
+        ],
+        "position": {
+          "x": 350,
+          "y": 850
+        },
+        "parent": "kure",
+        "hasDetailPage": true,
+        "deputies": [],
+        "subUnits": [
+          {
+            "id": "kure-birimi",
+            "title": "KÜRE",
+            "description": "Küre birimi içerik üretimi ve yayın standartları",
+            "people": [
+              {
+                "id": "kure-1",
+                "name": "Duygu Şahinler"
+              },
+              {
+                "id": "kure-2",
+                "name": "Ayşe Aslıhan Yoran"
+              },
+              {
+                "id": "kure-3",
+                "name": "Meryem Şentürk Çoban"
+              },
+              {
+                "id": "kure-4",
+                "name": "Burak Enes"
+              },
+              {
+                "id": "kure-5",
+                "name": "Onur Çolak"
+              },
+              {
+                "id": "kure-6",
+                "name": "Yusuf Bilal Akkaya"
+              },
+              {
+                "id": "kure-7",
+                "name": "Nazlıcan Kemer Kaya"
+              },
+              {
+                "id": "kure-8",
+                "name": "Nurten Yalçın"
+              },
+              {
+                "id": "kure-9",
+                "name": "Hamza Aktay"
+              },
+              {
+                "id": "kure-10",
+                "name": "Burcu Sandıkçı"
+              },
+              {
+                "id": "kure-11",
+                "name": "Zozan Demirci"
+              },
+              {
+                "id": "kure-12",
+                "name": "Sadullah Bora Yıldırım"
+              }
+            ],
+            "responsibilities": [
+              "İçerik üretimi ve redaksiyon",
+              "Bilgi doğrulama ve kaynak denetimi",
+              "Yapay zeka içerik kontrolü",
+              "SEO ve yayın standartlarının uygulanması"
+            ]
+          }
+        ]
+      }
+    ],
+    "executives": [
+      {
+        "id": "kure-koordinatorlugu",
+        "name": "KÜRE",
+        "parent": "selcuk-bayraktar",
+        "position": {
+          "x": 450,
+          "y": 280
+        },
+        "title": "KOORDINATÖRLÜK",
+        "type": "special"
+      },
+      {
+        "id": "toplumsal-calismalar",
+        "name": "TOPLUMSAL ÇALIŞMALAR KOORDİNATÖRLÜĞÜ",
+        "parent": "selcuk-bayraktar",
+        "position": {
+          "x": 200,
+          "y": 280
+        },
+        "title": "KOORDINATÖRLÜK",
+        "type": "special"
+      },
+      {
+        "id": "elvan-kuzucu",
+        "name": "YÖNETİM KURULU BAŞKANI",
+        "parent": "selcuk-bayraktar",
+        "position": {
+          "x": 800,
+          "y": 280
+        },
+        "title": "GENEL MÜDÜR YARDIMCISI",
+        "type": "executive"
+      },
+      {
+        "id": "muhammet-saymaz",
+        "name": "TEKNOFEST GENEL SEKRETERİ",
+        "parent": "selcuk-bayraktar",
+        "position": {
+          "x": 1150,
+          "y": 280
+        },
+        "title": "GENEL MÜDÜR YARDIMCISI",
+        "type": "executive"
+      }
+    ],
+    "mainCoordinators": [
+      {
+        "description": "T3 Vakfı bünyesindeki tüm koordinatörlükler",
+        "id": "t3-vakfi-koordinatorlukleri",
+        "parent": "elvan-kuzucu",
+        "position": {
+          "x": 500,
+          "y": 500
+        },
+        "title": "T3 VAKFI KOORDINATÖRLÜKLERI",
+        "type": "main-coordinator"
+      },
+      {
+        "description": "Teknofest etkinlikleri koordinatörlükleri",
+        "id": "teknofest-koordinatorlukleri",
+        "parent": "muhammet-saymaz",
+        "position": {
+          "x": 1100,
+          "y": 500
+        },
+        "title": "TEKNOFEST KOORDINATÖRLÜKLERI",
+        "type": "main-coordinator"
+      },
+      {
+        "description": "Her iki yapıya da hizmet veren koordinatörlükler",
+        "id": "t3-teknofest-koordinatorlukleri",
+        "position": {
+          "x": 800,
+          "y": 500
+        },
+        "title": "T3 VAKFI / TEKNOFEST KOORDINATÖRLÜKLERI",
+        "type": "main-coordinator"
+      }
+    ],
+    "management": [
+      {
+        "id": "selcuk-bayraktar",
+        "name": "Selçuk Bayraktar",
+        "position": {
+          "x": 800,
+          "y": 60
+        },
+        "title": "MÜTEVELLİ HEYETİ BAŞKANI",
+        "type": "chairman"
+      }
+    ],
+    "cityPersonnel": [
+      {
+        "city": "ADANA",
+        "ilSorumlusu": {
+          "id": "kubra-i-lknur-ceti-nur-turk",
+          "name": "KÜBRA İLKNUR ÇETİNUR TÜRK",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "ADIYAMAN",
+        "ilSorumlusu": null,
+        "deneyapSorumlusu": {
+          "id": "saadet-benli",
+          "name": "SAADET BENLİ",
+          "title": "Deneyap Sorumlusu"
+        }
+      },
+      {
+        "city": "AFYONKARAHİSAR",
+        "ilSorumlusu": {
+          "id": "mustafa-yalcin",
+          "name": "MUSTAFA YALÇIN",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": {
+          "id": "betul-can",
+          "name": "BETÜL CAN",
+          "title": "Deneyap Sorumlusu"
+        }
+      },
+      {
+        "city": "AĞRI",
+        "ilSorumlusu": {
+          "id": "vedat-aydin-vekaleten",
+          "name": "VEDAT AYDIN (VEKALETEN)",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "AKSARAY",
+        "ilSorumlusu": null,
+        "deneyapSorumlusu": {
+          "id": "aysenur-kayis",
+          "name": "AYŞENUR KAYIŞ",
+          "title": "Deneyap Sorumlusu"
+        }
+      },
+      {
+        "city": "AMASYA",
+        "ilSorumlusu": {
+          "id": "oguzhan-ozdemi-r",
+          "name": "OĞUZHAN ÖZDEMİR",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "ANKARA",
+        "ilSorumlusu": {
+          "id": "mustafa-fati-h-sari",
+          "name": "MUSTAFA FATİH SARI",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": {
+          "id": "aysegul-buyukakkas",
+          "name": "AYŞEGÜL BÜYÜKAKKAŞ",
+          "title": "Deneyap Sorumlusu"
+        }
+      },
+      {
+        "city": "ANTALYA",
+        "ilSorumlusu": {
+          "id": "muhsi-n-mubi-n-pi-si-ri-ci",
+          "name": "MUHSİN MUBİN PİŞİRİCİ",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": {
+          "id": "tugce-korkmaz",
+          "name": "TUĞÇE KORKMAZ",
+          "title": "Deneyap Sorumlusu"
+        }
+      },
+      {
+        "city": "ARTVİN",
+        "ilSorumlusu": {
+          "id": "ali-eray-cakir",
+          "name": "ALİ ERAY ÇAKIR",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "AYDIN",
+        "ilSorumlusu": {
+          "id": "yusuf-emre-demi-r",
+          "name": "YUSUF EMRE DEMİR",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": {
+          "id": "busra-kucuk",
+          "name": "BÜŞRA KÜÇÜK",
+          "title": "Deneyap Sorumlusu"
+        }
+      },
+      {
+        "city": "BALIKESİR",
+        "ilSorumlusu": {
+          "id": "hasan-basri-kurt",
+          "name": "HASAN BASRİ KURT",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": {
+          "id": "eli-f-nur-sahi-n",
+          "name": "ELİF NUR ŞAHİN",
+          "title": "Deneyap Sorumlusu"
+        }
+      },
+      {
+        "city": "BARTIN",
+        "ilSorumlusu": {
+          "id": "mert-can-akgul",
+          "name": "MERT CAN AKGÜL",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "BATMAN",
+        "ilSorumlusu": {
+          "id": "hakan-aksoy",
+          "name": "HAKAN AKSOY",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "BAYBURT",
+        "ilSorumlusu": {
+          "id": "i-brahi-m-hali-l-kaya",
+          "name": "İBRAHİM HALİL KAYA",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "BİLECİK",
+        "ilSorumlusu": {
+          "id": "enes-kara",
+          "name": "ENES KARA",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "BİNGÖL",
+        "ilSorumlusu": {
+          "id": "mehmet-ali-kaya",
+          "name": "MEHMET ALİ KAYA",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "BİTLİS",
+        "ilSorumlusu": {
+          "id": "murat-yildirim",
+          "name": "MURAT YILDIRIM",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "BOLU",
+        "ilSorumlusu": {
+          "id": "yasi-n-aktas",
+          "name": "YASİN AKTAŞ",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "BURDUR",
+        "ilSorumlusu": {
+          "id": "emre-kilic",
+          "name": "EMRE KILIÇ",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "BURSA",
+        "ilSorumlusu": {
+          "id": "mustafa-kemal-akyuz",
+          "name": "MUSTAFA KEMAL AKYÜZ",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": {
+          "id": "sena-akpinar",
+          "name": "SENA AKPINAR",
+          "title": "Deneyap Sorumlusu"
+        }
+      },
+      {
+        "city": "ÇANAKKALE",
+        "ilSorumlusu": {
+          "id": "onur-can",
+          "name": "ONUR CAN",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "ÇANKIRI",
+        "ilSorumlusu": {
+          "id": "kerem-demi-r",
+          "name": "KEREM DEMİR",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "ÇORUM",
+        "ilSorumlusu": {
+          "id": "fati-h-kurt",
+          "name": "FATİH KURT",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "DENİZLİ",
+        "ilSorumlusu": {
+          "id": "alperen-yilmaz",
+          "name": "ALPEREN YILMAZ",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": {
+          "id": "hi-lal-ozkan",
+          "name": "HİLAL ÖZKAN",
+          "title": "Deneyap Sorumlusu"
+        }
+      },
+      {
+        "city": "DİYARBAKIR",
+        "ilSorumlusu": {
+          "id": "serkan-aydin",
+          "name": "SERKAN AYDIN",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "DÜZCE",
+        "ilSorumlusu": {
+          "id": "enes-kilic",
+          "name": "ENES KILIÇ",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "EDİRNE",
+        "ilSorumlusu": {
+          "id": "burak-sen",
+          "name": "BURAK ŞEN",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "ELAZIĞ",
+        "ilSorumlusu": {
+          "id": "ahmet-kaya",
+          "name": "AHMET KAYA",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "ERZİNCAN",
+        "ilSorumlusu": {
+          "id": "oguzhan-korkmaz",
+          "name": "OĞUZHAN KORKMAZ",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "ERZURUM",
+        "ilSorumlusu": {
+          "id": "yasi-n-gunes",
+          "name": "YASİN GÜNEŞ",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "ESKİŞEHİR",
+        "ilSorumlusu": {
+          "id": "caner-yilmaz",
+          "name": "CANER YILMAZ",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "GAZİANTEP",
+        "ilSorumlusu": {
+          "id": "hali-l-i-brahi-m-yildiz",
+          "name": "HALİL İBRAHİM YILDIZ",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": {
+          "id": "zeynep-aktas",
+          "name": "ZEYNEP AKTAŞ",
+          "title": "Deneyap Sorumlusu"
+        }
+      },
+      {
+        "city": "GİRESUN",
+        "ilSorumlusu": {
+          "id": "emre-can",
+          "name": "EMRE CAN",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "GÜMÜŞHANE",
+        "ilSorumlusu": {
+          "id": "batuhan-kaya",
+          "name": "BATUHAN KAYA",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "HAKKARİ",
+        "ilSorumlusu": {
+          "id": "ferhat-demi-r",
+          "name": "FERHAT DEMİR",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "HATAY",
+        "ilSorumlusu": {
+          "id": "ali-riza-yilmaz",
+          "name": "ALİ RIZA YILMAZ",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "IĞDIR",
+        "ilSorumlusu": {
+          "id": "serkan-aslan",
+          "name": "SERKAN ASLAN",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "ISPARTA",
+        "ilSorumlusu": {
+          "id": "kursat-ozturk",
+          "name": "KÜRŞAT ÖZTÜRK",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "İSTANBUL",
+        "ilSorumlusu": {
+          "id": "mustafa-can",
+          "name": "MUSTAFA CAN",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": {
+          "id": "ece-demi-rel",
+          "name": "ECE DEMİREL",
+          "title": "Deneyap Sorumlusu"
+        }
+      },
+      {
+        "city": "İZMİR",
+        "ilSorumlusu": {
+          "id": "alper-yavuz",
+          "name": "ALPER YAVUZ",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": {
+          "id": "meli-sa-kurt",
+          "name": "MELİSA KURT",
+          "title": "Deneyap Sorumlusu"
+        }
+      },
+      {
+        "city": "KAHRAMANMARAŞ",
+        "ilSorumlusu": {
+          "id": "huseyi-n-celi-k",
+          "name": "HÜSEYİN ÇELİK",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "KARABÜK",
+        "ilSorumlusu": {
+          "id": "osman-kaya",
+          "name": "OSMAN KAYA",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "KARAMAN",
+        "ilSorumlusu": {
+          "id": "mert-sahi-n",
+          "name": "MERT ŞAHİN",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "KARS",
+        "ilSorumlusu": {
+          "id": "emre-akyuz",
+          "name": "EMRE AKYÜZ",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "KASTAMONU",
+        "ilSorumlusu": {
+          "id": "yunus-emre-cakir",
+          "name": "YUNUS EMRE ÇAKIR",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "KAYSERİ",
+        "ilSorumlusu": {
+          "id": "ali-han-demi-r",
+          "name": "ALİHAN DEMİR",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "KIRIKKALE",
+        "ilSorumlusu": {
+          "id": "serhat-kaya",
+          "name": "SERHAT KAYA",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "KIRKLARELİ",
+        "ilSorumlusu": {
+          "id": "burak-kilic",
+          "name": "BURAK KILIÇ",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "KIRŞEHİR",
+        "ilSorumlusu": {
+          "id": "fati-h-aktas",
+          "name": "FATİH AKTAŞ",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "KOCAELİ",
+        "ilSorumlusu": {
+          "id": "berkay-yildirim",
+          "name": "BERKAY YILDIRIM",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "KONYA",
+        "ilSorumlusu": {
+          "id": "abdullah-ozcan",
+          "name": "ABDULLAH ÖZCAN",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "KÜTAHYA",
+        "ilSorumlusu": {
+          "id": "yusuf-kaya",
+          "name": "YUSUF KAYA",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "MALATYA",
+        "ilSorumlusu": {
+          "id": "ahmet-emre-demi-r",
+          "name": "AHMET EMRE DEMİR",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "MANİSA",
+        "ilSorumlusu": {
+          "id": "mert-can-kurt",
+          "name": "MERT CAN KURT",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "MARDİN",
+        "ilSorumlusu": {
+          "id": "hasan-ali-kaya",
+          "name": "HASAN ALİ KAYA",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "MERSİN",
+        "ilSorumlusu": {
+          "id": "serkan-yildiz",
+          "name": "SERKAN YILDIZ",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "MUĞLA",
+        "ilSorumlusu": {
+          "id": "enes-sahi-n",
+          "name": "ENES ŞAHİN",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "NEVŞEHİR",
+        "ilSorumlusu": {
+          "id": "burak-demi-r",
+          "name": "BURAK DEMİR",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "NİĞDE",
+        "ilSorumlusu": {
+          "id": "kerem-yilmaz",
+          "name": "KEREM YILMAZ",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "ORDU",
+        "ilSorumlusu": {
+          "id": "ali-can",
+          "name": "ALİ CAN",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "OSMANİYE",
+        "ilSorumlusu": {
+          "id": "mehmet-kilic",
+          "name": "MEHMET KILIÇ",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "RİZE",
+        "ilSorumlusu": {
+          "id": "yasi-n-akyuz",
+          "name": "YASİN AKYÜZ",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "SAKARYA",
+        "ilSorumlusu": {
+          "id": "emre-can-kaya",
+          "name": "EMRE CAN KAYA",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "SAMSUN",
+        "ilSorumlusu": {
+          "id": "serkan-demi-r",
+          "name": "SERKAN DEMİR",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "SİVAS",
+        "ilSorumlusu": {
+          "id": "fati-h-yildirim",
+          "name": "FATİH YILDIRIM",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "ŞANLIURFA",
+        "ilSorumlusu": {
+          "id": "hali-l-i-brahi-m-aktas",
+          "name": "HALİL İBRAHİM AKTAŞ",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "TEKİRDAĞ",
+        "ilSorumlusu": {
+          "id": "burak-kurt",
+          "name": "BURAK KURT",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "TOKAT",
+        "ilSorumlusu": {
+          "id": "mustafa-sen",
+          "name": "MUSTAFA ŞEN",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "TRABZON",
+        "ilSorumlusu": {
+          "id": "oguzhan-yildiz",
+          "name": "OĞUZHAN YILDIZ",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "TUNCELİ",
+        "ilSorumlusu": {
+          "id": "serkan-kaya",
+          "name": "SERKAN KAYA",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "UŞAK",
+        "ilSorumlusu": {
+          "id": "mert-demi-r",
+          "name": "MERT DEMİR",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "VAN",
+        "ilSorumlusu": {
+          "id": "ahmet-yavuz",
+          "name": "AHMET YAVUZ",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "YALOVA",
+        "ilSorumlusu": {
+          "id": "caner-aktas",
+          "name": "CANER AKTAŞ",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "YOZGAT",
+        "ilSorumlusu": {
+          "id": "emre-demi-r",
+          "name": "EMRE DEMİR",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      },
+      {
+        "city": "ZONGULDAK",
+        "ilSorumlusu": {
+          "id": "alper-can",
+          "name": "ALPER CAN",
+          "title": "İl Sorumlusu"
+        },
+        "deneyapSorumlusu": null
+      }
+    ]
+  },
+  "positions": {}
+}

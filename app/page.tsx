@@ -32,7 +32,7 @@ interface SavedProject {
 
 export default function Home() {
   // OrgData context
-  const { syncLocalToFirebase, loadData, syncInitialDataToFirebase, addKureToFirebase, addKureCoordinatorToFirebase } = useOrgData()
+  const { data, positions, syncLocalToFirebase, loadData, syncInitialDataToFirebase, addKureToFirebase, addKureCoordinatorToFirebase } = useOrgData()
   
   // Sidebar state
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
@@ -279,6 +279,30 @@ export default function Home() {
                   <div className="text-left">
                     <span className="font-semibold">Ana Şema</span>
                     <p className="text-xs opacity-75">T3 Vakfı Organizasyonu</p>
+                  </div>
+                </button>
+              </div>
+
+              {/* Varsayılanı indir - canlıdaki konumları org.json varsayılanı yapmak için */}
+              <div className="px-4 py-2">
+                <button
+                  onClick={() => {
+                    const payload = { orgData: data, positions }
+                    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
+                    const url = URL.createObjectURL(blob)
+                    const a = document.createElement('a')
+                    a.href = url
+                    a.download = 'default-layout.json'
+                    a.click()
+                    URL.revokeObjectURL(url)
+                    showToast('default-layout.json indirildi. FLOW/data/ içine koyup scripti çalıştırın.', 'success', 6000)
+                  }}
+                  className="w-full flex items-center gap-3 px-4 py-3 bg-amber-600 hover:bg-amber-700 rounded-xl transition-colors font-medium text-white"
+                >
+                  <FileText className="w-5 h-5" />
+                  <div className="text-left">
+                    <span className="font-semibold">Varsayılanı indir</span>
+                    <p className="text-xs opacity-90">Konumları koda varsayılan yap</p>
                   </div>
                 </button>
               </div>

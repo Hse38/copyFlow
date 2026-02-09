@@ -5,12 +5,14 @@
 Canlıda bir kez düzenleyip kaydettiğin konumları **varsayılan** yap (org.json = kodda default):
 
 1. **Canlıda** (ekincilabs.xyz) şemayı istediğin gibi düzenle, **Kaydet**'e bas.
-2. Proje klasöründe:
+2. Sol menüden **"Varsayılanı indir"** tıkla → `default-layout.json` iner.
+3. İndirilen dosyayı **FLOW/data/** klasörüne koy (adı `default-layout.json` kalsın).
+4. Proje klasöründe (FLOW içinde) çalıştır:
    ```bash
-   node scripts/set-default-from-live.js
+   cd c:\flow\FLOW
+   node scripts/set-default-from-live.js data/default-layout.json
    ```
-3. `data/org.json` güncellenir (veri + tüm pozisyonlar Firebase'deki gibi).
-4. Commit & push:
+5. Commit & push:
    ```bash
    git add data/org.json
    git commit -m "Default layout canlidaki konumlar"
