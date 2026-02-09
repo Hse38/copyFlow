@@ -1670,11 +1670,13 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
     setFlowEdges(edges)
   }, [edges, setFlowEdges])
 
-  // Kaydedilmiş viewport (pan/zoom) geldiyse uygula - herkes aynı görüntüyü görsün
+  // Kaydedilmiş viewport - sadece makul zoom aralığındaysa uygula (aşırı zoom başka PC'de bozuk görünmesin)
   const savedViewportAppliedRef = useRef(false)
   useEffect(() => {
     if (!savedViewport || !reactFlowInstance) return
     if (savedViewportAppliedRef.current) return
+    const zoom = savedViewport.zoom ?? 1
+    if (zoom < 0.12 || zoom > 1.5) return
     try {
       if (typeof reactFlowInstance.setViewport === 'function') {
         reactFlowInstance.setViewport(savedViewport)
@@ -1889,27 +1891,20 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
     }
   }, [expandedCoordinatorData, flowNodes.length, reactFlowInstance])
 
-  // FIXED INITIAL STATE: Preserve diagram EXACTLY as saved - pixel-perfect restoration
-  // CRITICAL: NO auto-layout, NO repositioning, NO re-centering, NO optimization
+  // İlk yüklemede fitView: Başka PC / ilk açılışta varsayılan tam şema görünsün (kaydedilmiş viewport yoksa veya uygulanmadıysa)
   useEffect(() => {
-    if (!isLoading && flowNodes.length > 0 && !hasAutoLayoutRunRef.current) {
-      // STRICT: Preserve existing diagram exactly as-is - positions are LOCKED
-      console.log('✅ FIXED INITIAL STATE: Diagram loaded pixel-perfectly from saved positions')
-      console.log(`   - Loaded ${flowNodes.length} nodes with saved positions`)
-      console.log(`   - NO auto-layout, NO repositioning, NO reflow`)
+    if (!isLoading && flowNodes.length > 0 && !hasAutoLayoutRunRef.current && reactFlowInstance) {
       hasAutoLayoutRunRef.current = true
-      
-      // CRITICAL: fitView is DISABLED to preserve exact viewport state
-      // fitView would change the viewport, which could affect perceived positions
-      // If user wants to see the diagram, they can manually zoom/pan
-      // Positions are already correct from getPosition() function
-      // setTimeout(() => {
-      //   try {
-      //     reactFlowInstance.fitView({ padding: 0.15, duration: 800, maxZoom: 0.9 })
-      //   } catch (error) {
-      //     console.warn('fitView başarısız:', error)
-      //   }
-      // }, 500)
+      const t = setTimeout(() => {
+        if (savedViewportAppliedRef.current) return
+        try {
+          reactFlowInstance.fitView({ padding: 0.2, duration: 600, maxZoom: 0.95 })
+          console.log('✅ Varsayılan görünüm: şema ekrana sığdırıldı (fitView)')
+        } catch (e) {
+          console.warn('fitView:', e)
+        }
+      }, 1200)
+      return () => clearTimeout(t)
     }
   }, [isLoading, flowNodes.length, reactFlowInstance])
 
