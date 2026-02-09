@@ -1958,21 +1958,33 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
     })
   }, [onNodesChange, customPositions, updateFirebasePositions, data.executives, updateExecutive])
 
+  // Birim/detail pozisyonlarını topla (koordinatör kapalı olsa bile önceki kayıttan korunsun)
+  const getDetailPositionsToPreserve = useCallback(() => {
+    const out: Record<string, { x: number; y: number }> = {}
+    Object.keys(customPositions).forEach(id => {
+      if (id.startsWith('detail-') || id === 'turkey-map-node') out[id] = customPositions[id]
+    })
+    Object.keys(localPositions).forEach(id => {
+      if (id.startsWith('detail-') || id === 'turkey-map-node') out[id] = localPositions[id]
+    })
+    return out
+  }, [customPositions, localPositions])
+
   // Kilitleme toggle - Kilitlenirken tüm pozisyonları anında Firebase'e kaydet (yenilemede kayma olmasın)
   const toggleLock = useCallback(() => {
     if (!isLocked) {
-      // Kilitleniyor: Önce mevcut tüm node pozisyonlarını topla ve Firebase'e yaz
       const allCurrentPositions: Record<string, { x: number; y: number }> = {}
       flowNodes.forEach(node => {
         allCurrentPositions[node.id] = { x: node.position.x, y: node.position.y }
       })
-      const finalPositions = { ...customPositions, ...allCurrentPositions }
+      const detailPreserved = getDetailPositionsToPreserve()
+      const finalPositions = { ...customPositions, ...detailPreserved, ...allCurrentPositions }
       updateFirebasePositions(finalPositions)
       setLocalPositions(finalPositions)
     }
     setFirebaseLocked(!isLocked)
     setPaneContextMenu(null)
-  }, [isLocked, setFirebaseLocked, flowNodes, customPositions, updateFirebasePositions])
+  }, [isLocked, setFirebaseLocked, flowNodes, customPositions, updateFirebasePositions, getDetailPositionsToPreserve])
 
   // Pozisyonları sıfırla - Firebase'den sil
   const resetPositions = useCallback(() => {
@@ -2906,14 +2918,15 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
               )}
             </div>
 
-            {/* Kaydet - Yerleri ayarladıktan sonra tıklayınca tamamen kaydeder, kayma olmaz */}
+            {/* Kaydet - Yerleri ayarladıktan sonra tıklayınca tamamen kaydeder; birim node'ları da dahil */}
             <button
               onClick={() => {
                 const allCurrentPositions: Record<string, { x: number; y: number }> = {}
                 flowNodes.forEach(node => {
                   allCurrentPositions[node.id] = { x: node.position.x, y: node.position.y }
                 })
-                const finalPositions = { ...customPositions, ...allCurrentPositions }
+                const detailPreserved = getDetailPositionsToPreserve()
+                const finalPositions = { ...customPositions, ...detailPreserved, ...allCurrentPositions }
                 updateFirebasePositions(finalPositions)
                 setLocalPositions(finalPositions)
                 const allConnections = flowEdges.map(edge => ({
