@@ -1052,8 +1052,14 @@ const initialDataLegacy: OrgData = {
   ]
 }
 
-// Lokal org.json'dan oku
-const initialDataRaw: OrgData = orgJsonData as unknown as OrgData
+// Lokal org.json'dan oku (yeni format: { orgData, positions } veya eski: sadece org verisi)
+const orgJsonAny = orgJsonData as unknown as Record<string, unknown>
+const initialDataRaw: OrgData = ((orgJsonAny?.orgData ?? orgJsonAny) as OrgData)
+/** org.json içindeki tüm pozisyonlar (ana + alt birim detail-*) - Firebase boşken kullanılır, başka PC'de aynı düzen gelsin */
+const initialPositionsFromFile: Record<string, { x: number; y: number }> =
+  (orgJsonAny?.positions && typeof orgJsonAny.positions === 'object' && !Array.isArray(orgJsonAny.positions))
+    ? (orgJsonAny.positions as Record<string, { x: number; y: number }>)
+    : {}
 
 // Küre Koordinatörlüğü coordinator'ını ekle (org.json'da yoksa)
 if (!initialDataRaw.coordinators?.find((c: Coordinator) => c.id === 'kure-koordinatorlugu')) {
@@ -1323,10 +1329,13 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
             const sanitized = sanitizePositions(posVal)
             setPositions(Object.keys(sanitized).length > 0 ? sanitized : posVal)
             console.log('📥 [PRODUCTION] Pozisyonlar (timeout path) yüklendi:', Object.keys(posVal).length)
+          } else if (Object.keys(initialPositionsFromFile).length > 0) {
+            setPositions(sanitizePositions(initialPositionsFromFile))
+            console.log('📥 [PRODUCTION] Pozisyonlar org.json\'dan (alt birimler dahil):', Object.keys(initialPositionsFromFile).length)
           }
           setPositionsSnapshotReceived(true)
         }).catch(() => setPositionsSnapshotReceived(true))
-        console.log('✅ Timeout - varsayılan şema (pozisyonlar Firebase\'den çekildi)')
+        console.log('✅ Timeout - varsayılan şema (pozisyonlar Firebase\'den veya org.json\'dan)')
       }
       
       setIsLoading(false)
@@ -1608,6 +1617,9 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
             const sanitized = sanitizePositions(posVal)
             setPositions(Object.keys(sanitized).length > 0 ? sanitized : posVal)
             console.log('📥 [PRODUCTION] Pozisyonlar (veri yok path) yüklendi:', Object.keys(posVal).length)
+          } else if (Object.keys(initialPositionsFromFile).length > 0) {
+            setPositions(sanitizePositions(initialPositionsFromFile))
+            console.log('📥 [PRODUCTION] Pozisyonlar org.json\'dan (veri yok path):', Object.keys(initialPositionsFromFile).length)
           }
           setPositionsSnapshotReceived(true)
         }).catch(() => setPositionsSnapshotReceived(true))
@@ -1642,17 +1654,20 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
         // Production: Firebase hata verirse varsayılan şema; POZİSYONLARI get() ile çek (gizli sekme/başkası doğru görsün)
         console.log('🔄 Production Firebase hatası - varsayılan şema gösteriliyor.')
         setData(cleanDuplicateIds(initialData))
-        get(ref(database, `positions/${activeProjectId}`)).then((posSnap) => {
+get(ref(database, `positions/${activeProjectId}`)).then((posSnap) => {
           const posVal = posSnap.val()
           if (posVal && Object.keys(posVal).length > 0) {
             const sanitized = sanitizePositions(posVal)
             setPositions(Object.keys(sanitized).length > 0 ? sanitized : posVal)
             console.log('📥 [PRODUCTION] Pozisyonlar (hata path) yüklendi:', Object.keys(posVal).length)
+          } else if (Object.keys(initialPositionsFromFile).length > 0) {
+            setPositions(sanitizePositions(initialPositionsFromFile))
+            console.log('📥 [PRODUCTION] Pozisyonlar org.json\'dan (hata path):', Object.keys(initialPositionsFromFile).length)
           }
           setPositionsSnapshotReceived(true)
         }).catch(() => setPositionsSnapshotReceived(true))
       }
-      
+
       setIsLoading(false)
     })
     
@@ -1750,14 +1765,17 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
           return finalVal
         })
       } else {
-        setPositions(prev => {
-          if (Object.keys(prev).length === 0) {
-            return prev
-          }
-          console.log('📥 [PRODUCTION] Pozisyonlar temizlendi (Firebase\'den)')
-          return {}
-        })
-        setTimeout(() => setPositionsSnapshotReceived(true), 1200)
+        setPositionsSnapshotReceived(true)
+        if (Object.keys(initialPositionsFromFile).length > 0) {
+          setPositions(sanitizePositions(initialPositionsFromFile))
+          console.log('📥 [PRODUCTION] Firebase boş, pozisyonlar org.json\'dan (alt birimler dahil):', Object.keys(initialPositionsFromFile).length)
+        } else {
+          setPositions(prev => {
+            if (Object.keys(prev).length === 0) return prev
+            console.log('📥 [PRODUCTION] Pozisyonlar temizlendi (Firebase\'den)')
+            return {}
+          })
+        }
       }
     })
 
@@ -2413,15 +2431,22 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
       
       if (positionsSnapshot.exists()) {
         const firebasePositions = positionsSnapshot.val()
-        console.log('✅ Firebase\'den positions yüklendi')
-        setPositions(firebasePositions)
-        
-        // localStorage'a da kaydet
-        try {
-          localStorage.setItem(`orgPositions_${projectId}`, JSON.stringify(firebasePositions))
-        } catch (e) {
-          console.warn('localStorage kaydetme hatası:', e)
+        if (firebasePositions && Object.keys(firebasePositions).length > 0) {
+          console.log('✅ Firebase\'den positions yüklendi')
+          setPositions(firebasePositions)
+          try {
+            localStorage.setItem(`orgPositions_${projectId}`, JSON.stringify(firebasePositions))
+          } catch (e) {
+            console.warn('localStorage kaydetme hatası:', e)
+          }
+        } else if (Object.keys(initialPositionsFromFile).length > 0) {
+          const fromFile = sanitizePositions(initialPositionsFromFile)
+          setPositions(fromFile)
+          console.log('✅ Pozisyonlar org.json\'dan yüklendi (Firebase boş, alt birimler dahil):', Object.keys(fromFile).length)
         }
+      } else if (Object.keys(initialPositionsFromFile).length > 0) {
+        setPositions(sanitizePositions(initialPositionsFromFile))
+        console.log('✅ Pozisyonlar org.json\'dan yüklendi (Firebase yok):', Object.keys(initialPositionsFromFile).length)
       }
       
       if (connectionsSnapshot.exists()) {

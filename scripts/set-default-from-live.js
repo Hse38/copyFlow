@@ -88,9 +88,11 @@ function main() {
       console.log('  💾 Yedek:', path.basename(backupPath));
     }
 
-    fs.writeFileSync(orgJsonPath, JSON.stringify(orgData, null, 2), 'utf8');
+    // Ana node + tüm alt birim (detail-*) pozisyonları org.json içinde; başka PC'de aynı düzen gelsin
+    const output = { orgData, positions };
+    fs.writeFileSync(orgJsonPath, JSON.stringify(output, null, 2), 'utf8');
     console.log('');
-    console.log('✅ org.json güncellendi (veri + pozisyonlar = canlıdaki gibi).');
+    console.log('✅ org.json güncellendi (veri + tüm pozisyonlar, alt birimler dahil).');
     console.log('');
     console.log('Sonraki adım: git add data/org.json && git commit -m "Default layout canlidaki konumlar" && git push');
     console.log('');
@@ -143,9 +145,10 @@ if (resolvedPath && fs.existsSync(resolvedPath)) {
         fs.copyFileSync(orgJsonPath, backupPath);
         console.log('  💾 Yedek:', path.basename(backupPath));
       }
-      fs.writeFileSync(orgJsonPath, JSON.stringify(orgData, null, 2), 'utf8');
+      const output = { orgData, positions };
+      fs.writeFileSync(orgJsonPath, JSON.stringify(output, null, 2), 'utf8');
       console.log('');
-      console.log('✅ org.json güncellendi.');
+      console.log('✅ org.json güncellendi (veri + tüm pozisyonlar).');
       console.log('   Sonraki: git add data/org.json && git commit -m "Default layout canlidaki konumlar" && git push');
       console.log('');
       process.exit(0);
