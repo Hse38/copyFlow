@@ -281,6 +281,9 @@ interface OrgDataContextType {
   pushConnectionsToFirebase: (connections: Array<{ source: string; target: string; sourceHandle?: string; targetHandle?: string; waypoints?: Array<{ x: number; y: number }>; data?: any }>) => void
   savedViewport: { x: number; y: number; zoom: number } | null
   saveViewportToFirebase: (viewport: { x: number; y: number; zoom: number }) => void
+  /** Açık olan birim (alt açılıp kapanan) - Firebase'de saklanır, herkes aynı görür */
+  expandedCoordinatorId: string | null
+  setExpandedCoordinatorId: (id: string | null) => void
   updateConnection: (source: string, target: string, updates: {
     sourceHandle?: string;
     targetHandle?: string;
@@ -1195,6 +1198,7 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
   const [savedViewport, setSavedViewport] = useState<{ x: number; y: number; zoom: number } | null>(null)
   const [customConnections, setCustomConnections] = useState<Array<{ source: string; target: string; sourceHandle?: string; targetHandle?: string }>>([])
   const [isLoading, setIsLoading] = useState<boolean>(true)
+  const [expandedCoordinatorId, setExpandedCoordinatorIdState] = useState<string | null>(null)
 
   // Generate unique ID - counter ile daha unique hale getirildi
   const idCounterRef = useRef(0)
@@ -1267,11 +1271,19 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
       }
     })
 
+    // Açık birim (alt açılıp kapanan koordinatör) - herkes aynı açık birimi görsün
+    const expandedRef = ref(database, 'settings/expandedCoordinatorId')
+    const unsubExpanded = onValue(expandedRef, (snapshot) => {
+      const val = snapshot.val()
+      setExpandedCoordinatorIdState(val === null || typeof val === 'string' ? val : null)
+    })
+
     return () => {
       unsubProjects()
       unsubActive()
       unsubLocked()
       unsubViewport()
+      unsubExpanded()
     }
   }, [])
 
@@ -2276,6 +2288,20 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
       return
     }
     set(ref(database, 'settings/locked'), locked)
+  }, [])
+
+  // Açık birim (alt panel) - Firebase'e yaz, herkes aynı açık birimi görsün
+  const setExpandedCoordinatorId = useCallback((id: string | null) => {
+    setExpandedCoordinatorIdState(id)
+    if (USE_LOCAL_ONLY) {
+      try {
+        if (id) localStorage.setItem('expandedCoordinator', id)
+        else localStorage.removeItem('expandedCoordinator')
+      } catch (_) {}
+      set(ref(database, 'settings/expandedCoordinatorId'), id).catch(() => {})
+      return
+    }
+    set(ref(database, 'settings/expandedCoordinatorId'), id).catch(() => {})
   }, [])
 
   // Aktif projeyi değiştir
@@ -3786,6 +3812,8 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
       pushConnectionsToFirebase,
       savedViewport,
       saveViewportToFirebase,
+      expandedCoordinatorId,
+      setExpandedCoordinatorId,
       updateConnection,
     }}>
       {children}

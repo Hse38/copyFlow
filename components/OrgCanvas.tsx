@@ -129,6 +129,8 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
     pushConnectionsToFirebase,
     savedViewport,
     saveViewportToFirebase,
+    expandedCoordinatorId,
+    setExpandedCoordinatorId,
     updateConnection: updateFirebaseConnection,
     isLoading
   } = useOrgData()
@@ -245,32 +247,12 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
   }, [data.coordinators.length, data.mainCoordinators.length, data.executives.length, data.management.length, isLoading, history.length])
 
 
-  // FIXED EXPANSION STATE: Save expanded coordinator to localStorage for persistence
-  // Load from localStorage on mount, save on change
-  const [expandedCoordinator, setExpandedCoordinatorState] = useState<string | null>(() => {
-    // Load from localStorage on initial mount
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('expandedCoordinator')
-      return saved || null
-    }
-    return null
-  })
-  
-  // Wrapper to save to localStorage when expanded coordinator changes
+  // Açık birim (alt panel) - Firebase'den gelir, her cihazda aynı
+  const expandedCoordinator = expandedCoordinatorId
   const setExpandedCoordinator = useCallback((value: string | null | ((prev: string | null) => string | null)) => {
-    setExpandedCoordinatorState((prev) => {
-      const newValue = typeof value === 'function' ? value(prev) : value
-      // Save to localStorage
-      if (typeof window !== 'undefined') {
-        if (newValue) {
-          localStorage.setItem('expandedCoordinator', newValue)
-        } else {
-          localStorage.removeItem('expandedCoordinator')
-        }
-      }
-      return newValue
-    })
-  }, [])
+    const next = typeof value === 'function' ? value(expandedCoordinatorId) : value
+    setExpandedCoordinatorId(next)
+  }, [expandedCoordinatorId, setExpandedCoordinatorId])
 
   // Sağ panel için seçili koordinatör
   const [rightPanelCoordinatorId, setRightPanelCoordinatorId] = useState<string | null>(null)
