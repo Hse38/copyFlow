@@ -814,11 +814,18 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
         currentY += deputyNodeHeight + verticalSpacing
       })
 
-      // Sub-unit nodes - Yatay sıra: İdari İşler + YÖNETİME BAĞLI BİRİMLER (ikinci resimdeki gibi ayrı kutular)
-      // For "idari-isler" and "yonetime-bagli-birimler": HORIZONTAL ROW (birimler yan yana)
-      // For others: VERTICAL STACK layout (default)
+      // Sub-unit nodes - Birden fazla alt birimi olan koordinatörler: yatay sıra (ayrı kutular, yerleştirip indirebilsin)
+      const COORDS_WITH_HORIZONTAL_SUBUNITS = [
+        'idari-isler',
+        'yonetime-bagli-birimler',
+        't3-girisim-merkezi',
+        'egitim-arge',
+        'deneyap-koordinatorlugu',
+        'deneyap-kart',
+        'kurumsal-iletisim'
+      ]
       const useHorizontalSubUnits =
-        (coordId === 'idari-isler' || coordId === 'yonetime-bagli-birimler') &&
+        COORDS_WITH_HORIZONTAL_SUBUNITS.includes(coordId) &&
         expandedCoordinatorData.subUnits &&
         expandedCoordinatorData.subUnits.length > 0
 

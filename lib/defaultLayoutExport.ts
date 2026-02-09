@@ -29,10 +29,17 @@ export function getDefaultDetailPositionsForAllCoordinators(
       currentY += NODE_HEIGHT_DETAIL + VERTICAL_SPACING
     })
 
+    const COORDS_HORIZONTAL = [
+      'idari-isler',
+      'yonetime-bagli-birimler',
+      't3-girisim-merkezi',
+      'egitim-arge',
+      'deneyap-koordinatorlugu',
+      'deneyap-kart',
+      'kurumsal-iletisim'
+    ]
     const useHorizontalSubUnits =
-      (coordId === 'idari-isler' || coordId === 'yonetime-bagli-birimler') &&
-      coord.subUnits &&
-      coord.subUnits.length > 0
+      COORDS_HORIZONTAL.includes(coordId) && coord.subUnits && coord.subUnits.length > 0
     if (useHorizontalSubUnits) {
       const subUnitCount = coord.subUnits.length
       const subUnitNodeWidth = 500
