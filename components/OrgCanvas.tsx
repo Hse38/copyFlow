@@ -273,7 +273,7 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
   const [turkeyMapOpen, setTurkeyMapOpen] = useState<boolean>(false)
   // Türkiye Haritası - Node altında gösterim (Toplumsal Çalışmalar için)
   // Toplumsal Çalışmalar'a tıklanınca açılır/kapanır
-  const [turkeyMapExpanded, setTurkeyMapExpanded] = useState<boolean>(false)
+  const [turkeyMapExpanded, setTurkeyMapExpanded] = useState<boolean>(true)
   // İl personel modalı
   const [selectedCity, setSelectedCity] = useState<string | null>(null)
   const [cityPersonnelModalOpen, setCityPersonnelModalOpen] = useState<boolean>(false)
@@ -1924,11 +1924,21 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
     })
   }, [onNodesChange, customPositions, updateFirebasePositions, data.executives, updateExecutive])
 
-  // Kilitleme toggle - Firebase'e kaydet
+  // Kilitleme toggle - Kilitlenirken tüm pozisyonları anında Firebase'e kaydet (yenilemede kayma olmasın)
   const toggleLock = useCallback(() => {
+    if (!isLocked) {
+      // Kilitleniyor: Önce mevcut tüm node pozisyonlarını topla ve Firebase'e yaz
+      const allCurrentPositions: Record<string, { x: number; y: number }> = {}
+      flowNodes.forEach(node => {
+        allCurrentPositions[node.id] = { x: node.position.x, y: node.position.y }
+      })
+      const finalPositions = { ...customPositions, ...allCurrentPositions }
+      updateFirebasePositions(finalPositions)
+      setLocalPositions(finalPositions)
+    }
     setFirebaseLocked(!isLocked)
     setPaneContextMenu(null)
-  }, [isLocked, setFirebaseLocked])
+  }, [isLocked, setFirebaseLocked, flowNodes, customPositions, updateFirebasePositions])
 
   // Pozisyonları sıfırla - Firebase'den sil
   const resetPositions = useCallback(() => {
@@ -2876,8 +2886,10 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
               </svg>
             </button> */}
 
-            {/* Türkiye Haritası Toggle - ŞİMDİLİK KAPALI */}
-            {/* <button
+            {/* Sadece kilit/aç butonları gösteriliyor - diğer toolbar butonları kapatıldı */}
+            {false && (
+            <>
+            <button
               onClick={() => {
                 setTurkeyMapOpen(prev => {
                   const newValue = !prev
@@ -2901,7 +2913,9 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
                 </svg>
               )}
-            </button> */}
+            </button>
+            </>
+            )}
 
             {/* Klavuz Çizgileri (Snap to Grid) Toggle - ŞİMDİLİK KAPALI */}
             {/* <button
@@ -2927,138 +2941,7 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
               )}
             </button> */}
 
-            {/* Firebase'e Kaydet butonu - TÜM POZİSYONLARI KAYDET */}
-            {!isLocked && (
-              <button
-                onClick={() => {
-                  // Tüm mevcut node pozisyonlarını topla (tüm node'lar dahil)
-                  const allCurrentPositions: Record<string, { x: number; y: number }> = {}
-                  
-                  // Tüm flow node'larının pozisyonlarını al
-                  flowNodes.forEach(node => {
-                    allCurrentPositions[node.id] = { 
-                      x: node.position.x, 
-                      y: node.position.y 
-                    }
-                  })
-                  
-                  // Mevcut Firebase pozisyonları ile birleştir (yeni pozisyonlar öncelikli)
-                  const finalPositions = { 
-                    ...customPositions, 
-                    ...allCurrentPositions 
-                  }
-                  
-                  // Firebase'e pozisyonları kaydet
-                  updateFirebasePositions(finalPositions)
-                  
-                  // Lokal state'i de güncelle (hemen görünsün)
-                  setLocalPositions(finalPositions)
-                  
-                  // TÜM BAĞLANTILARI FIREBASE'E KAYDET
-                  const allConnections = flowEdges.map(edge => ({
-                    source: edge.source,
-                    target: edge.target,
-                    sourceHandle: edge.sourceHandle || 'bottom-source',
-                    targetHandle: edge.targetHandle || 'top',
-                    waypoints: edge.data?.waypoints || [],
-                    data: edge.data || {}
-                  }))
-                  
-                  // Firebase'e tüm bağlantıları kaydet (mevcut bağlantıları override et)
-                  allConnections.forEach(conn => {
-                    // Eski bağlantıyı kaldır (varsa)
-                    removeFirebaseConnection(conn.source, conn.target)
-                    // Yeni bağlantıyı ekle
-                    addFirebaseConnection(conn)
-                  })
-                  
-                  // TÜM VERİLERİ FIREBASE'E KAYDET (Kişiler, Birimler, Her Şey)
-                  // Bu fonksiyon tüm OrgData'yı (coordinators, executives, personnel, subUnits, vb.) kaydeder
-                  saveData()
-                  
-                  // Başarı mesajı
-                  const nodeCount = Object.keys(allCurrentPositions).length
-                  const connectionCount = allConnections.length
-                  showToast(`✅ TÜM VERİLER KAYDEDİLDİ: ${nodeCount} pozisyon, ${connectionCount} bağlantı, kişiler, birimler ve tüm veriler Firebase'e kaydedildi!`, 'success')
-                  
-                  console.log('💾 Firebase\'e kaydedilen TÜM VERİLER:', {
-                    pozisyonlar: nodeCount,
-                    baglantilar: connectionCount,
-                    orgData: 'Tüm veriler (kişiler, birimler, koordinatörler, vb.)',
-                    nodeIds: Object.keys(allCurrentPositions),
-                    connectionIds: allConnections.map(c => `${c.source}→${c.target}`)
-                  })
-                }}
-                className="backdrop-blur-sm rounded-lg px-4 py-2 shadow-lg border cursor-pointer hover:scale-105 transition-transform bg-gradient-to-r from-blue-500 to-indigo-600 border-blue-400 hover:from-blue-600 hover:to-indigo-700"
-                title="TÜM VERİLERİ Firebase'e Kaydet: Pozisyonlar, Bağlantılar, Kişiler, Birimler ve Her Şey"
-              >
-                <div className="flex items-center gap-2">
-                  <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
-                  </svg>
-                  <span className="text-white font-semibold text-sm">Firebase'e Kaydet</span>
-                </div>
-              </button>
-            )}
-
-            {/* Undo/Redo ve Otomatik yerleşim */}
-            <div className="flex items-center gap-2">
-              {/* Geri Al (Undo) */}
-              <button
-                onClick={handleUndo}
-                disabled={historyIndex <= 0}
-                className={`backdrop-blur-sm rounded-lg p-2 shadow-lg border cursor-pointer hover:scale-105 transition-transform ${
-                  historyIndex <= 0
-                    ? 'bg-gray-100 border-gray-200 cursor-not-allowed opacity-50'
-                    : 'bg-blue-50 border-blue-200 hover:bg-blue-100'
-                }`}
-                title="Geri Al (Ctrl+Z)"
-              >
-                <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
-                </svg>
-              </button>
-
-              {/* İleri Al (Redo) */}
-              <button
-                onClick={handleRedo}
-                disabled={historyIndex >= history.length - 1}
-                className={`backdrop-blur-sm rounded-lg p-2 shadow-lg border cursor-pointer hover:scale-105 transition-transform ${
-                  historyIndex >= history.length - 1
-                    ? 'bg-gray-100 border-gray-200 cursor-not-allowed opacity-50'
-                    : 'bg-blue-50 border-blue-200 hover:bg-blue-100'
-                }`}
-                title="İleri Al (Ctrl+Y)"
-              >
-                <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 10h-10a8 8 0 00-8 8v2M21 10l-6 6m6-6l-6-6" />
-                </svg>
-              </button>
-
-              {/* Otomatik yerleşim */}
-              <button
-                onClick={handleOpenAutoLayoutModal}
-                className="backdrop-blur-sm rounded-lg p-2 shadow-lg border cursor-pointer hover:scale-105 transition-transform bg-emerald-50 border-emerald-200"
-                title="Oto Yerleştir - Bağlantılara göre otomatik konumlandır"
-              >
-                <svg className="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 3v4a2 2 0 002 2h2a2 2 0 002-2V3m0 18v-4a2 2 0 00-2-2h-2a2 2 0 00-2 2v4M4 9h4a2 2 0 012 2v2a2 2 0 01-2 2H4m16-6h-4a2 2 0 00-2 2v2a2 2 0 002 2h4" />
-                </svg>
-              </button>
-            </div>
-
-            {/* Detayları Kapat butonu */}
-            {expandedCoordinator && (
-              <button
-                onClick={() => setExpandedCoordinator(null)}
-                className="bg-white/90 backdrop-blur-sm rounded-lg px-4 py-2 shadow-lg border border-gray-200 flex items-center gap-2 hover:bg-gray-50 transition-colors"
-              >
-                <span className="text-sm font-medium text-gray-700">Detayları Kapat</span>
-                <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            )}
+            {/* Firebase'e Kaydet, Undo, Redo, Oto Yerleştir, Detayları Kapat - sadece kilit/aç gösterildiği için gizli */}
           </div>
         </div>
 
