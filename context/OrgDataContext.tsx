@@ -2166,8 +2166,10 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
 
   // Kilit durumunu değiştir
   const setLocked = useCallback((locked: boolean) => {
+    // ANINDA local state güncelle (UI hemen tepki versin, Firebase round-trip beklemesin)
+    setIsLocked(locked)
+    
     if (USE_LOCAL_ONLY) {
-      setIsLocked(locked)
       // localStorage'a kaydet
       try {
         localStorage.setItem('orgLocked', locked.toString())
@@ -2176,6 +2178,7 @@ export function OrgDataProvider({ children }: { children: ReactNode }) {
       }
       return
     }
+    // Firebase'e de yaz (diğer kullanıcılar için)
     set(ref(database, 'settings/locked'), locked)
   }, [])
 

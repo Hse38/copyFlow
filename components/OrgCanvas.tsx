@@ -272,8 +272,8 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
   // Türkiye Haritası Sol Panel (Toplumsal Çalışmalar için)
   const [turkeyMapOpen, setTurkeyMapOpen] = useState<boolean>(false)
   // Türkiye Haritası - Node altında gösterim (Toplumsal Çalışmalar için)
-  // Toplumsal Çalışmalar'a tıklanınca açılır/kapanır
-  const [turkeyMapExpanded, setTurkeyMapExpanded] = useState<boolean>(true)
+  // Toplumsal Çalışmalar'a tıklanınca açılır/kapanır - varsayılan KAPALI
+  const [turkeyMapExpanded, setTurkeyMapExpanded] = useState<boolean>(false)
   // İl personel modalı
   const [selectedCity, setSelectedCity] = useState<string | null>(null)
   const [cityPersonnelModalOpen, setCityPersonnelModalOpen] = useState<boolean>(false)
@@ -292,6 +292,22 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
 
   // Yerel pozisyon cache (hemen ekrana yansıtmak için)
   const [localPositions, setLocalPositions] = useState<Record<string, { x: number; y: number }>>({})
+
+  // Firebase pozisyonlarının yüklenip yüklenmediğini takip et
+  // Bu sayede sayfa yenilendiğinde pozisyonlar gelmeden node render edilmez → kayma olmaz
+  const [positionsReady, setPositionsReady] = useState(false)
+  useEffect(() => {
+    // Pozisyonlar Firebase'den geldi
+    if (!isLoading && Object.keys(customPositions).length > 0) {
+      setPositionsReady(true)
+      return
+    }
+    // Firebase yüklendi ama hiç pozisyon yok (ilk kurulum) → 500ms sonra render et
+    if (!isLoading && !positionsReady) {
+      const timer = setTimeout(() => setPositionsReady(true), 500)
+      return () => clearTimeout(timer)
+    }
+  }, [isLoading, customPositions, positionsReady])
 
   // Boş alan context menu state - now includes position for adding nodes
   const [paneContextMenu, setPaneContextMenu] = useState<{ x: number; y: number; flowPosition?: { x: number; y: number } } | null>(null)
@@ -510,6 +526,11 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
 
   // Convert data to React Flow nodes
   const nodes: Node[] = useMemo(() => {
+    // CRITICAL: Firebase pozisyonları yüklenene kadar boş döndür → sayfa yenilemede kayma olmaz
+    if (!positionsReady) {
+      return []
+    }
+
     const nodeList: Node[] = []
 
     // FIXED POSITION RESOLUTION: SADECE KAYDEDİLMİŞ POZİSYONLAR
@@ -558,10 +579,17 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
           title: exec.title,
           type: exec.type,
           id: exec.id, // ID'yi de geç (renk kontrolü için)
-          onClick: () => {
-            // onClick burada boş - toggle işlemi onNodeClick'te yapılıyor
-            // Çift toggle sorununu önlemek için burası devre dışı
-          },
+          onClick: exec.id === 'toplumsal-calismalar' 
+            ? () => {
+                // Toplumsal Çalışmalar: haritayı kapat/aç (toggle)
+                // NOT: ExecutiveNode'daki e.stopPropagation() onNodeClick'i engelliyor
+                // Bu yüzden toggle mantığı burada data.onClick üzerinden yapılıyor
+                setTurkeyMapExpanded(prev => !prev)
+                setTurkeyMapOpen(false)
+              }
+            : () => {
+                // Diğer executive'ler için boş
+              },
         },
       })
     })
@@ -1187,7 +1215,7 @@ const OrgCanvasInner = ({ onNodeClick, currentProjectId, currentProjectName, isP
     }
 
     return uniqueNodes
-  }, [data, handleUnitClick, handleContextMenu, expandedCoordinator, expandedCoordinatorData, customPositions, isLocked, turkeyMapExpanded, getCityPersonnel])
+  }, [data, handleUnitClick, handleContextMenu, expandedCoordinator, expandedCoordinatorData, customPositions, isLocked, turkeyMapExpanded, getCityPersonnel, positionsReady])
 
   // Convert data to React Flow edges
   const edges: Edge[] = useMemo(() => {
